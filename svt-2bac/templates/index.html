@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}SVT 2BAC — Révisions manuscrites animées{% endblock %}
+
+{% block content %}
+<div class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">2ᵉ BAC · SVT · SM / SVT</span>
+
+    <h1>Les cours de <span class="accent">SVT</span><br>au tableau blanc</h1>
+
+    <p class="sub">
+      Trois chapitres résumés à la main, animés et interactifs :
+      la <strong>méiose &amp; les brassages</strong>, les
+      <strong>lois statistiques de l'hérédité</strong>, puis la
+      <strong>génétique humaine</strong>.
+      Tu lis, tu cliques, tu retiens.
+    </p>
+
+    <svg class="doodle-arrow" viewBox="0 0 120 90" fill="none" aria-hidden="true">
+      <path d="M8 20c26-16 58-14 76 6 12 13 8 30-9 34-13 3-22-6-17-15 4-8 16-8 23 0 9 11 8 27 1 38"
+            stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 7"/>
+      <path d="M70 72l13 13 12-16" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+
+    <svg class="doodle-star one" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <path d="M20 3l4.6 11.7L36 19.4l-9.4 7.1 2.9 12.2L20 32l-9.5 6.7 2.9-12.2L4 19.4l11.4-4.7z"
+            stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+    </svg>
+    <svg class="doodle-star two" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <path d="M20 3l4.6 11.7L36 19.4l-9.4 7.1 2.9 12.2L20 32l-9.5 6.7 2.9-12.2L4 19.4l11.4-4.7z"
+            stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+    </svg>
+  </section>
+
+  <section class="lesson-grid" aria-label="Les trois chapitres">
+    {% for l in lessons %}
+      <article class="lesson-card lesson-card--{{ l.color }} reveal" style="--d: {{ loop.index0 * 140 }}ms">
+        <span class="num">CHAPITRE {{ l.num }}</span>
+        <span class="icon" aria-hidden="true">{{ l.icon }}</span>
+        <h2><a href="{{ url_for('lesson', slug=l.slug) }}">{{ l.title }}</a></h2>
+        <div class="subtitle">{{ l.subtitle }}</div>
+        <p>{{ l.description }}</p>
+        <div class="card-foot">
+          <a class="btn btn--{{ l.color }}" href="{{ url_for('lesson', slug=l.slug) }}">
+            Ouvrir le cours
+            <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
+              <path d="M1 7h14M10 2l5 5-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a class="video-link" href="{{ l.video }}" target="_blank" rel="noopener">▶ la vidéo source</a>
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+
+  <section class="progress-panel reveal" id="progress" style="--d:120ms" aria-labelledby="progress-title">
+    <h2 id="progress-title">Ma progression <span class="hl">QCM</span></h2>
+    {% for l in lessons %}
+      {% set p = progress.get(l.slug, {}) %}
+      {% set best = p.get('best', 0) %}
+      {% set total = p.get('total', quiz_counts.get(l.slug, 1)) %}
+      <div class="progress-row" data-lesson="{{ l.slug }}" data-best="{{ best }}" data-total="{{ total }}">
+        <span>{{ l.short }}</span>
+        <span class="bar"><i></i></span>
+        <span class="pct">{{ best }}/{{ total }}</span>
+      </div>
+    {% endfor %}
+    <p style="margin:4px 0 0;font-family:var(--font-ui);font-size:.85rem;color:var(--ink-soft)">
+      Les scores sont sauvegardés côté serveur, dans le volume de données de l'application.
+    </p>
+  </section>
+
+  <section class="search-box reveal" id="recherche" style="--d:180ms">
+    <span class="lens" aria-hidden="true">🔍</span>
+    <label for="search" class="skip">Rechercher un terme du cours</label>
+    <input id="search" type="search" placeholder="Cherche un mot : arbre généalogique, trisomie, électrophorèse…" autocomplete="off">
+    <div class="search-results" id="searchResults" aria-live="polite"></div>
+  </section>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // barres de progression
+  document.querySelectorAll('.progress-row').forEach(row => {
+    const best = Number(row.dataset.best);
+    const total = Number(row.dataset.total) || 1;
+    const pct = Math.round((best / total) * 100);
+    const bar = row.querySelector('.bar > i');
+    setTimeout(() => { bar.style.width = pct + '%'; }, 300);
+  });
+
+  // recherche instantanée
+  const input = document.getElementById('search');
+  const out = document.getElementById('searchResults');
+  let timer;
+  input.addEventListener('input', () => {
+    clearTimeout(timer);
+    const q = input.value.trim();
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    timer = setTimeout(async () => {
+      try {
+        const res = await fetch('/api/search?q=' + encodeURIComponent(q));
+        const data = await res.json();
+        if (!data.results.length) {
+          out.innerHTML = '<div class="res"><b>Aucun résultat…</b><span>Essaie « méiose », « brassage », « génotype »…</span></div>';
+          return;
+        }
+        out.innerHTML = data.results.map(r => {
+          const inner = `<b>${r.title}</b><span>${r.text}</span>`;
+          return r.url
+            ? `<a href="${r.url}">${inner}</a>`
+            : `<div class="res">${inner}</div>`;
+        }).join('');
+      } catch (e) { /* silence */ }
+    }, 220);
+  });
+</script>
+{% endblock %}

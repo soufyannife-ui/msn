@@ -1,0 +1,844 @@
+{% extends "base.html" %}
+{% block title %}Monohybridisme — SVT 2BAC{% endblock %}
+
+{% block content %}
+<div class="wrap">
+
+  <header class="lesson-hero">
+    <div class="crumb"><a href="{{ url_for('home') }}">Accueil</a> › Chapitre {{ lesson.num }}</div>
+    <span class="kicker">Chapitre {{ lesson.num }} · Génétique</span>
+    <h1>{{ lesson.title }}</h1>
+    <p class="lede">{{ lesson.description }}</p>
+    <div class="meta">
+      <span class="chip chip--red">🅰️ Monohybridisme</span>
+      <span class="chip">⏱ ≈ 30 min de lecture</span>
+      <span class="chip">📝 QCM de 10 questions</span>
+      <a class="video-link" href="{{ lesson.video }}" target="_blank" rel="noopener">▶ Voir la vidéo source</a>
+      <button class="btn btn--ghost" onclick="window.print()" style="padding:4px 12px;font-size:.85rem">🖨 Imprimer</button>
+    </div>
+  </header>
+
+  <div class="lesson-layout">
+
+    <aside class="toc" aria-label="Sommaire du cours">
+      <h2>Sommaire</h2>
+      <ol>
+        {% for anchor, title in lesson.sections %}
+          <li><a href="#{{ anchor }}">{{ title }}</a></li>
+        {% endfor %}
+      </ol>
+    </aside>
+
+    <div class="content">
+
+      <!-- ================= 1. VOCABULAIRE ================= -->
+      <section class="sheet sheet--red reveal" id="vocabulaire">
+        <h2><span class="tag">Base</span>Le vocabulaire à maîtriser</h2>
+        <p class="lead">
+          Avant de croiser quoi que ce soit, il faut parler la même langue que le généticien.
+          Au BAC, une erreur de vocabulaire coûte souvent plus cher qu'une erreur de calcul.
+        </p>
+
+        <div class="mini-grid">
+          <div class="mini"><b>Caractère</b><span>Un aspect observable de l'individu : couleur des yeux, groupe sanguin, taille…</span></div>
+          <div class="mini"><b>Gène</b><span>Portion d'ADN qui contrôle un caractère, à un locus précis d'un chromosome.</span></div>
+          <div class="mini"><b>Allèle</b><span>Version d'un gène. On note souvent <strong>A</strong> (dominant) et <strong>a</strong> (récessif).</span></div>
+          <div class="mini"><b>Phénotype</b><span>Ce qu'on observe, noté entre crochets : <strong>[A]</strong>, <strong>[a]</strong>, <strong>[AB]</strong>.</span></div>
+          <div class="mini"><b>Génotype</b><span>La composition allélique : <strong>A/A</strong>, <strong>A/a</strong> ou <strong>a/a</strong>.</span></div>
+          <div class="mini"><b>Homozygote</b><span>Deux allèles identiques : A/A ou a/a. On dit aussi <em>lignée pure</em>.</span></div>
+          <div class="mini"><b>Hétérozygote</b><span>Deux allèles différents : A/a. C'est l'hybride F1.</span></div>
+          <div class="mini"><b>Lignée pure</b><span>Homozygote qui, autofécondé, donne une descendance identique à lui-même.</span></div>
+        </div>
+
+        <div class="box box--def">
+          <span class="box-title">Définition</span>
+          <p><strong>Monohybridisme :</strong> étude de la transmission d'<span class="hl">un seul caractère</span>,
+             c'est-à-dire d'un seul couple d'allèles. On croise deux individus qui diffèrent par ce seul caractère.</p>
+        </div>
+
+        <div class="box box--remember">
+          <span class="box-title">Notation à respecter</span>
+          <p>
+            <strong>Phénotype</strong> → entre crochets : <span class="red">[A]</span>.<br>
+            <strong>Génotype</strong> → allèles séparés par une barre : <span class="blue">A/A</span> ou <span class="blue">A/a</span>.<br>
+            <strong>Gamètes</strong> → un seul allèle : <span class="green">A</span> ou <span class="green">a</span>.
+          </p>
+        </div>
+
+        <div class="box box--warn">
+          <span class="box-title">Attention</span>
+          <p>« Dominant » ne veut pas dire « majoritaire » ni « meilleur ». Cela signifie simplement que
+             l'allèle s'exprime <strong>dès qu'il est présent</strong>, même à l'état hétérozygote.</p>
+        </div>
+      </section>
+
+      <!-- ================= 2. DOMINANCE TOTALE ================= -->
+      <section class="sheet sheet--red reveal" id="dominance">
+        <h2><span class="tag">Méthode</span>Dominance totale : les deux croisements</h2>
+        <p class="lead">
+          On part de deux <strong>lignées pures</strong> qui diffèrent par un caractère, puis on observe
+          la F1 et la F2. Les proportions qui apparaissent sont la signature de la dominance totale.
+        </p>
+
+        <h3>1ᵉʳ croisement : P1 × P2</h3>
+        <p>
+          Exemple classique : une lignée pure à fleurs <span class="red">rouges [A]</span> croisée avec une
+          lignée pure à fleurs <span class="green">blanches [a]</span>.
+        </p>
+
+        <div class="cross-flow">
+          <div class="parent-card">
+            <span class="ph red">[A]</span>
+            <span class="gt">A/A</span>
+            <span class="lbl">parent 1 · lignée pure</span>
+          </div>
+          <span class="cross-x">×</span>
+          <div class="parent-card">
+            <span class="ph green">[a]</span>
+            <span class="gt">a/a</span>
+            <span class="lbl">parent 2 · lignée pure</span>
+          </div>
+          <span class="flow-arrow">⟶</span>
+          <div class="parent-card f1">
+            <span class="ph red">[A] 100 %</span>
+            <span class="gt">A/a</span>
+            <span class="lbl">F1 : hybride homogène</span>
+          </div>
+        </div>
+
+        <div class="box box--tip">
+          <span class="box-title">Interprétation du 1ᵉʳ croisement</span>
+          <p>
+            La F1 est <span class="hl">homogène</span> et présente uniquement le phénotype [A] :
+            <br>➜ le caractère [A] est <strong>dominant</strong>, le caractère [a] est <strong>récessif</strong> ;
+            <br>➜ les parents sont des <strong>lignées pures</strong> (homozygotes A/A et a/a) ;
+            <br>➜ tous les individus F1 sont <strong>hétérozygotes A/a</strong>.
+          </p>
+        </div>
+
+        <div class="box box--warn">
+          <span class="box-title">Piège de raisonnement</span>
+          <p>Une F1 homogène ne signifie pas que les individus F1 sont homozygotes !
+             Ils sont tous identiques entre eux, mais leur génotype est <strong>A/a</strong>.</p>
+        </div>
+
+        <h3>2ᵉ croisement : F1 × F1 (autofécondation)</h3>
+        <p>
+          On croise les hybrides F1 entre eux. Chaque F1 produit deux types de gamètes, <strong>A</strong> et
+          <strong>a</strong>, à parts égales.
+        </p>
+
+        <div class="cross-flow">
+          <div class="parent-card">
+            <span class="ph red">[A]</span>
+            <span class="gt">A/a</span>
+            <span class="lbl">F1</span>
+          </div>
+          <span class="cross-x">×</span>
+          <div class="parent-card">
+            <span class="ph red">[A]</span>
+            <span class="gt">A/a</span>
+            <span class="lbl">F1</span>
+          </div>
+          <span class="flow-arrow">⟶</span>
+          <div class="parent-card f2">
+            <span class="ph red">3/4 [A]</span>
+            <span class="ph green">1/4 [a]</span>
+            <span class="lbl">F2 : deux phénotypes</span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="hand">
+            <thead>
+              <tr><th>Génération</th><th>Génotypes</th><th>Phénotypes</th><th>Proportions</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>P</strong></td>
+                <td class="c">A/A × a/a</td>
+                <td class="c">[A] × [a]</td>
+                <td class="c">lignées pures</td>
+              </tr>
+              <tr>
+                <td><strong>F1</strong></td>
+                <td class="c">A/a (100 %)</td>
+                <td class="c">[A] (100 %)</td>
+                <td class="c">homogène</td>
+              </tr>
+              <tr>
+                <td><strong>F2</strong></td>
+                <td class="c">1/4 A/A · 1/2 A/a · 1/4 a/a</td>
+                <td class="c">3/4 [A] · 1/4 [a]</td>
+                <td class="c"><span class="red">3 : 1</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box box--remember">
+          <span class="box-title">À retenir absolument</span>
+          <p>
+            En dominance totale : <strong>F2 → 3/4 dominant, 1/4 récessif</strong>.<br>
+            Génotypes de F2 : <strong>1/4 homozygote dominant, 1/2 hétérozygote, 1/4 homozygote récessif</strong>.
+          </p>
+        </div>
+
+        <h3>Les lois de Mendel</h3>
+        <div class="mini-grid">
+          <div class="mini">
+            <b>1ère loi — uniformité des hybrides</b>
+            <span>Le croisement de deux lignées pures donne une F1 génétiquement et phénotypiquement homogène.</span>
+          </div>
+          <div class="mini">
+            <b>Loi de pureté des gamètes</b>
+            <span>Un hybride A/a forme des gamètes <em>purs</em> : 50 % A et 50 % a. Chaque gamète ne porte qu'un seul allèle.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 3. INTERPRÉTATION ================= -->
+      <section class="sheet sheet--blue reveal" id="interpretation">
+        <h2><span class="tag">Mécanisme</span>Interprétation chromosomique</h2>
+        <p class="lead">
+          Les proportions 3/4 – 1/4 ne tombent pas du ciel : elles viennent de la <strong>méiose</strong>
+          (qui fabrique les gamètes) et de la <strong>fécondation</strong> (qui les réunit au hasard).
+        </p>
+
+        <h3>Étape 1 — La méiose produit les gamètes</h3>
+        <p>
+          Un individu <strong>A/a</strong> possède deux chromosomes homologues : l'un porte l'allèle
+          <span class="red">A</span>, l'autre l'allèle <span class="green">a</span>.
+          En <strong>anaphase I</strong>, ces homologues se séparent : chaque gamète reçoit un seul chromosome,
+          donc <strong>un seul allèle</strong>.
+        </p>
+
+        <figure class="figure reveal">
+          <svg viewBox="0 0 660 230" role="img" aria-label="Schéma : une cellule hétérozygote A/a donne des gamètes A et a par méiose, puis la fécondation reconstitue les génotypes.">
+            <g class="draw" stroke="#1b1b1b" fill="none" stroke-width="3" stroke-linecap="round" filter="url(#wobble)">
+              <ellipse cx="90" cy="112" rx="72" ry="66" stroke="#1d4ed8"/>
+              <path d="M78 86v52M102 86v52" stroke="#e11d2e" stroke-width="5"/>
+              <circle cx="90" cy="112" r="4" fill="#1b1b1b"/>
+              <path d="M78 86v52M102 86v52" stroke="#15803d" stroke-width="5" transform="translate(0,0)"/>
+            </g>
+            <text x="90" y="205" text-anchor="middle" font-family="Caveat, cursive" font-size="24" fill="#1b1b1b">cellule 2n : A/a</text>
+
+            <g class="draw" stroke="#1b1b1b" fill="none" stroke-width="3" stroke-linecap="round">
+              <path d="M180 112h64" stroke-dasharray="6 8"/>
+              <path d="M236 104l12 8-12 8" fill="none"/>
+            </g>
+
+            <g class="draw" fill="none" stroke-width="3" stroke-linecap="round">
+              <ellipse cx="330" cy="70" rx="46" ry="42" stroke="#1d4ed8"/>
+              <path d="M326 48v44" stroke="#e11d2e" stroke-width="5"/>
+              <ellipse cx="330" cy="160" rx="46" ry="42" stroke="#1d4ed8"/>
+              <path d="M326 138v44" stroke="#15803d" stroke-width="5"/>
+            </g>
+            <text x="330" y="28" text-anchor="middle" font-family="Caveat, cursive" font-size="24" fill="#e11d2e">gamète A</text>
+            <text x="330" y="222" text-anchor="middle" font-family="Caveat, cursive" font-size="24" fill="#15803d">gamète a</text>
+
+            <g class="draw" stroke="#1b1b1b" fill="none" stroke-width="3" stroke-linecap="round">
+              <path d="M398 70h58M398 160h58" stroke-dasharray="6 8"/>
+              <path d="M448 62l12 8-12 8M448 152l12 8-12 8" fill="none"/>
+            </g>
+
+            <g class="draw" fill="none" stroke-width="3" stroke-linecap="round">
+              <ellipse cx="555" cy="112" rx="76" ry="68" stroke="#ea580c"/>
+              <path d="M535 86v52M559 86v52" stroke="#e11d2e" stroke-width="5"/>
+              <path d="M576 86v52M600 86v52" stroke="#15803d" stroke-width="5"/>
+            </g>
+            <text x="555" y="205" text-anchor="middle" font-family="Caveat, cursive" font-size="24" fill="#ea580c">zygote 2n</text>
+          </svg>
+          <figcaption>La méiose sépare les allèles ; la fécondation les réassocie au hasard.</figcaption>
+        </figure>
+
+        <h3>Étape 2 — La fécondation réunit les gamètes</h3>
+        <p>
+          Chaque parent F1 produit <strong>50 % de gamètes A</strong> et <strong>50 % de gamètes a</strong>.
+          La rencontre est aléatoire : on peut donc écrire toutes les combinaisons possibles dans un
+          <strong>échiquier de croisement</strong>.
+        </p>
+
+        <div class="box box--def">
+          <span class="box-title">Résultat</span>
+          <p>
+            1/4 <strong>A/A</strong> → <span class="red">[A]</span> &nbsp;·&nbsp;
+            1/2 <strong>A/a</strong> → <span class="red">[A]</span> &nbsp;·&nbsp;
+            1/4 <strong>a/a</strong> → <span class="green">[a]</span>
+            <br>Soit <strong>3/4 [A]</strong> et <strong>1/4 [a]</strong> : le 3 : 1 est retrouvé.
+          </p>
+        </div>
+
+        <div class="box box--tip">
+          <span class="box-title">Astuce BAC</span>
+          <p>Toujours écrire la méiose <strong>avant</strong> l'échiquier : les gamètes sont la colonne vertébrale
+             de l'interprétation chromosomique. Sans gamètes, pas de points.</p>
+        </div>
+      </section>
+
+      <!-- ================= 4. ÉCHIQUIER ================= -->
+      <section class="sheet sheet--green reveal" id="echiquier">
+        <h2><span class="tag">Outil</span>L'échiquier de croisement</h2>
+        <p class="lead">
+          L'échiquier (ou tableau de Punnett) représente la <strong>fécondation aléatoire</strong> :
+          chaque case est la rencontre d'un gamète mâle et d'un gamète femelle.
+        </p>
+
+        <h3>Mode d'emploi en 4 gestes</h3>
+        <ol class="hand">
+          <li>Écrire les <strong>gamètes du parent 1</strong> en colonnes.</li>
+          <li>Écrire les <strong>gamètes du parent 2</strong> en lignes.</li>
+          <li>Remplir chaque case en combinant les deux allèles (toujours A avant a).</li>
+          <li>Compter les génotypes, puis en déduire les <strong>proportions phénotypiques</strong>.</li>
+        </ol>
+
+        <div class="punnett static" aria-label="Échiquier F1 × F1">
+          <div class="cell corner" aria-hidden="true"></div>
+          <div class="cell head">A</div>
+          <div class="cell head">a</div>
+          <div class="cell head">A</div>
+          <div class="cell gen pheno-A show">A/A</div>
+          <div class="cell gen pheno-A show">A/a</div>
+          <div class="cell head">a</div>
+          <div class="cell gen pheno-A show">A/a</div>
+          <div class="cell gen pheno-a show">a/a</div>
+        </div>
+
+        <div class="box box--remember">
+          <span class="box-title">Lecture</span>
+          <p>Chaque case vaut <strong>1/4</strong>. On lit : 1 A/A, 2 A/a et 1 a/a, soit
+             <strong>3/4 [A]</strong> contre <strong>1/4 [a]</strong>.</p>
+        </div>
+
+        <h3>À toi de jouer 🎮</h3>
+        <p>Change les génotypes des deux parents et observe l'échiquier et les proportions se recalculer.</p>
+
+        <div class="lab" id="punnett-lab">
+          <div class="lab-controls">
+            <label>Parent 1
+              <select id="parent1">
+                <option value="AA">A/A — homozygote dominant</option>
+                <option value="Aa" selected>A/a — hétérozygote</option>
+                <option value="aa">a/a — homozygote récessif</option>
+              </select>
+            </label>
+            <label>Parent 2
+              <select id="parent2">
+                <option value="AA">A/A — homozygote dominant</option>
+                <option value="Aa" selected>A/a — hétérozygote</option>
+                <option value="aa">a/a — homozygote récessif</option>
+              </select>
+            </label>
+            <button class="btn btn--ghost" id="punnettPreset" type="button" style="padding:6px 12px;font-size:.85rem">↺ Revenir à F1 × F1</button>
+          </div>
+
+          <div class="punnett" id="punnett" role="table" aria-label="Échiquier de croisement interactif"></div>
+
+          <div class="ratios" id="punnettRatios" aria-live="polite"></div>
+
+          <p class="lab-note" id="punnettNote" style="font-family:var(--font-ui);font-size:.88rem;color:var(--ink-soft);text-align:center;margin:10px 0 0"></p>
+        </div>
+      </section>
+
+      <!-- ================= 5. TEST-CROSS ================= -->
+      <section class="sheet sheet--orange reveal" id="testcross">
+        <h2><span class="tag">Méthode</span>Le test-cross (croisement test)</h2>
+        <p class="lead">
+          Un individu <span class="red">[A]</span> peut être <strong>A/A</strong> ou <strong>A/a</strong> :
+          son phénotype ne suffit pas à le dire. Comment le savoir ? On le croise avec un
+          <strong>homozygote récessif a/a</strong>.
+        </p>
+
+        <div class="box box--def">
+          <span class="box-title">Principe</span>
+          <p>Le parent récessif ne fournit que des gamètes <strong>a</strong>. La descendance reflète donc
+             directement les gamètes de l'individu testé : c'est un <span class="hl">révélateur de génotype</span>.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="hand">
+            <thead>
+              <tr><th>Croisement</th><th>Gamètes du testé</th><th>Descendance</th><th>Conclusion</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>A/A × a/a</strong></td>
+                <td class="c">100 % A</td>
+                <td class="c">100 % A/a → <span class="red">[A]</span></td>
+                <td>le testé est <strong>homozygote dominant</strong></td>
+              </tr>
+              <tr>
+                <td><strong>A/a × a/a</strong></td>
+                <td class="c">50 % A · 50 % a</td>
+                <td class="c">1/2 A/a [A] · 1/2 a/a [a]</td>
+                <td>le testé est <strong>hétérozygote</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box box--tip">
+          <span class="box-title">Exemple rédigé</span>
+          <p>
+            On croise une souris à poil noir [A] avec une souris à poil blanc [a] (a/a).
+            On obtient 12 souriceaux : 6 noirs et 6 blancs.
+            <br>➜ 1/2 [A] et 1/2 [a] : la souris noire testée était <strong>A/a</strong>.
+          </p>
+        </div>
+
+        <div class="box box--warn">
+          <span class="box-title">Ne pas confondre</span>
+          <p><strong>Test-cross</strong> = croisement avec un homozygote <em>récessif</em>.
+             <strong>Back-cross</strong> = croisement avec un des parents (pas forcément récessif).</p>
+        </div>
+      </section>
+
+      <!-- ================= 6. CODOMINANCE ================= -->
+      <section class="sheet sheet--green reveal" id="codominance">
+        <h2><span class="tag">Variante</span>La codominance</h2>
+        <p class="lead">
+          Parfois, aucun des deux allèles ne domine l'autre : chez l'hétérozygote,
+          <strong>les deux s'expriment en même temps</strong>. C'est la codominance.
+        </p>
+
+        <div class="box box--def">
+          <span class="box-title">Définition</span>
+          <p><strong>Codominance :</strong> les deux allèles s'expriment simultanément chez l'hétérozygote.
+             Le phénotype F1 n'est pas celui d'un parent : il montre <strong>les deux caractères</strong>.</p>
+        </div>
+
+        <h3>Exemple simplifié : les groupes sanguins</h3>
+        <p>
+          On considère uniquement les allèles <strong>A</strong> et <strong>B</strong> du système ABO
+          (l'allèle O est mis de côté). Une personne A/A est [A], une personne B/B est [B],
+          et une personne A/B est <span class="violet">[AB]</span> : les deux allèles sont exprimés.
+        </p>
+
+        <div class="cross-flow">
+          <div class="parent-card">
+            <span class="ph red">[A]</span>
+            <span class="gt">A/A</span>
+            <span class="lbl">parent 1</span>
+          </div>
+          <span class="cross-x">×</span>
+          <div class="parent-card">
+            <span class="ph blue">[B]</span>
+            <span class="gt">B/B</span>
+            <span class="lbl">parent 2</span>
+          </div>
+          <span class="flow-arrow">⟶</span>
+          <div class="parent-card f1">
+            <span class="ph violet">[AB] 100 %</span>
+            <span class="gt">A/B</span>
+            <span class="lbl">F1 : les deux allèles s'expriment</span>
+          </div>
+        </div>
+
+        <h3>F2 : F1 × F1</h3>
+        <div class="punnett static" aria-label="Échiquier de codominance A/B × A/B">
+          <div class="cell corner" aria-hidden="true"></div>
+          <div class="cell head">A</div>
+          <div class="cell head">B</div>
+          <div class="cell head">A</div>
+          <div class="cell gen pheno-A show">A/A</div>
+          <div class="cell gen pheno-mix show">A/B</div>
+          <div class="cell head">B</div>
+          <div class="cell gen pheno-mix show">A/B</div>
+          <div class="cell gen pheno-a show">B/B</div>
+        </div>
+
+        <div class="box box--remember">
+          <span class="box-title">Proportions</span>
+          <p>
+            Génotypes : <strong>1/4 A/A · 1/2 A/B · 1/4 B/B</strong>.<br>
+            Phénotypes : <strong>1/4 [A] · 1/2 [AB] · 1/4 [B]</strong>, soit <span class="hl">1 : 2 : 1</span>.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="hand">
+            <thead>
+              <tr><th></th><th>Dominance totale</th><th>Codominance</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>F1</strong></td>
+                <td>100 % [A] — un seul phénotype</td>
+                <td>100 % [AB] — les deux phénotypes</td>
+              </tr>
+              <tr>
+                <td><strong>F2</strong></td>
+                <td>3/4 [A] · 1/4 [a]</td>
+                <td>1/4 [A] · 1/2 [AB] · 1/4 [B]</td>
+              </tr>
+              <tr>
+                <td><strong>Signature</strong></td>
+                <td class="c red"><strong>3 : 1</strong></td>
+                <td class="c violet"><strong>1 : 2 : 1</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box box--warn">
+          <span class="box-title">Piège de vocabulaire</span>
+          <p>
+            <strong>Codominance</strong> ≠ <strong>dominance intermédiaire</strong>.
+            En codominance, les deux caractères sont <em>visibles en même temps</em> ([AB]).
+            En dominance intermédiaire, le phénotype est <em>mélangé</em> (fleurs rouges × blanches → roses).
+            Les proportions F2 restent 1:2:1 dans les deux cas, mais l'interprétation diffère.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= 6. GÈNE LÉTAL ================= -->
+<section class="sheet sheet--orange reveal" id="gene-letal">
+  <h2><span class="tag">Partie 3</span>Le gène létal</h2>
+  <p class="lead">
+    Parfois, l'homozygotie pour un allèle est <strong>incompatible avec la vie</strong> :
+    l'embryon meurt avant la naissance. Les proportions théoriques 3/4 – 1/4
+    sont alors modifiées : c'est un gène létal.
+  </p>
+
+  <div class="box box--def">
+    <span class="box-title">Définition</span>
+    <p><strong>Gène létal :</strong> un allèle qui, à l'état homozygote,
+       provoque la mort de l'individu (souvent au stade embryonnaire).
+       L'hétérozygote, lui, est viable.</p>
+  </div>
+
+  <h3>Exemple : la souris jaune (allèle Aᵧ)</h3>
+  <p>
+    Chez la souris, l'allèle <strong>Aᵧ</strong> (jaune) est dominant sur <strong>a</strong> (agouti/gris),
+    mais <strong>Aᵧ/Aᵧ est létal</strong> : l'embryon meurt in utero.
+    Seuls <strong>Aᵧ/a</strong> (jaune) et <strong>a/a</strong> (agouti) naissent.
+  </p>
+
+  <div class="cross-flow">
+    <div class="parent-card">
+      <span class="ph yellow">[jaune]</span>
+      <span class="gt">Aᵧ/a</span>
+      <span class="lbl">parent 1 · hétérozygote</span>
+    </div>
+    <span class="cross-x">×</span>
+    <div class="parent-card">
+      <span class="ph yellow">[jaune]</span>
+      <span class="gt">Aᵧ/a</span>
+      <span class="lbl">parent 2 · hétérozygote</span>
+    </div>
+    <span class="flow-arrow">⟶</span>
+    <div class="parent-card f2">
+      <span class="ph yellow">2/3 [jaune]</span>
+      <span class="ph grey">1/3 [agouti]</span>
+      <span class="lbl">naissants seulement : 2 : 1</span>
+    </div>
+  </div>
+
+  <figure class="figure reveal">
+    <svg viewBox="0 0 700 280" role="img" aria-label="Croisement de deux souris hétérozygotes Aᵧ/a : l'œuf Aᵧ/Aᵧ est létal et ne naît pas, modifiant le ratio observé.">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <!-- parents -->
+        <ellipse cx="90" cy="100" rx="50" ry="40" stroke="#1d4ed8"/>
+        <text x="90" y="96" text-anchor="middle" font-family="Caveat, cursive" font-size="22" fill="#1b1b1b">Aᵧ/a</text>
+        <text x="90" y="122" text-anchor="middle" font-family="Caveat, cursive" font-size="20" fill="#f59e0b">jaune</text>
+
+        <path d="M150 100h60" stroke="#1b1b1b" stroke-dasharray="6 8"/>
+        <path d="M202 92l12 8-12 8" fill="none"/>
+
+        <ellipse cx="300" cy="60" rx="46" ry="38" stroke="#e11d2e"/>
+        <text x="300" y="50" text-anchor="middle" font-family="Caveat, cursive" font-size="20" fill="#e11d2e">Aᵧ/Aᵧ · létal</text>
+        <text x="300" y="80" text-anchor="middle" font-family="Caveat, cursive" font-size="16" fill="#7f1d1d">œuf mort · ne naît pas</text>
+
+        <ellipse cx="300" cy="160" rx="46" ry="38" stroke="#f59e0b"/>
+        <text x="300" y="154" text-anchor="middle" font-family="Caveat, cursive" font-size="20" fill="#f59e0b">Aᵧ/a</text>
+        <text x="300" y="184" text-anchor="middle" font-family="Caveat, cursive" font-size="16" fill="#7c2d12">jaune · viable</text>
+
+        <ellipse cx="300" cy="260" rx="46" ry="38" stroke="#15803d"/>
+        <text x="300" y="254" text-anchor="middle" font-family="Caveat, cursive" font-size="20" fill="#15803d">a/a</text>
+        <text x="300" y="278" text-anchor="middle" font-family="Caveat, cursive" font-size="16" fill="#166534">agouti · viable</text>
+
+        <!-- arrows -->
+        <path d="M248 60h42" stroke="#1b1b1b" stroke-dasharray="6 8"/>
+        <path d="M282 52l12 8-12 8" fill="none"/>
+        <path d="M248 160h42" stroke="#1b1b1b" stroke-dasharray="6 8"/>
+        <path d="M282 152l12 8-12 8" fill="none"/>
+        <path d="M248 260h42" stroke="#1b1b1b" stroke-dasharray="6 8"/>
+        <path d="M282 252l12 8-12 8" fill="none"/>
+      </g>
+      <figcaption>Aᵧ/Aᵧ meurt in utero : seuls Aᵧ/a et a/a naissent, d'où le ratio 2:1 chez les vivants.</figcaption>
+    </figure>
+
+  <div class="box box--remember">
+    <span class="box-title">Ratio modifié</span>
+    <p>
+      Théoriquement : <strong>1/4 Aᵧ/Aᵧ · 2/4 Aᵧ/a · 1/4 a/a</strong>.<br>
+      Mais Aᵧ/Aᵧ meurt, donc à la naissance on observe seulement :<br>
+      <strong>2/3 jaunes (Aᵧ/a)</strong> et <strong>1/3 agoutis (a/a)</strong>, soit <span class="hl">2 : 1</span> au lieu de 3 : 1.
+    </p>
+  </div>
+
+  <div class="box box--warn">
+    <span class="box-title">Autres exemples</span>
+    <p>
+      <strong>Chat Manx</strong> : queue courte (M) dominante, mais M/M létal → tous les chats Manx sont M/m.<br>
+      <strong>Agouti de la souris</strong> : même principe avec l'allèle jaune.<br>
+      Au BAC, si tu trouves un ratio 2:1 chez les survivants, pense au gène létal.
+    </p>
+  </div>
+</section>
+
+<!-- ================= 7. GÈNE GONOSOMAL ================= -->
+<section class="sheet sheet--blue reveal" id="gene-gonosomal">
+  <h2><span class="tag">Partie 4</span>Le gène lié au chromosome sexuel</h2>
+  <p class="lead">
+    Certains gènes sont portés par le <strong>chromosome X</strong> (ou Y).
+    Comme le garçon n'a qu'un seul X, il est <strong>hémizygote</strong> :
+    son seul allèle s'exprime, qu'il soit dominant ou récessif.
+  </p>
+
+  <div class="box box--remember">
+    <span class="box-title">La règle des sexes</span>
+    <p>
+      La mère donne <strong>X à tous ses enfants</strong>.<br>
+      Le père donne <strong>X à ses filles</strong> et <strong>Y à ses fils</strong>.<br>
+      ➜ Un fils reçoit <strong>toujours son X de sa mère</strong> et ne reçoit jamais l'X de son père.
+    </p>
+  </div>
+
+  <h3>Exemple : daltonisme (récessif lié à l'X)</h3>
+  <p>
+    Notons <strong>X<sup>D</sup></strong> l'allèle normal (vue normale) et
+    <strong>X<sup>d</sup></strong> l'allèle daltonien (récessif).
+  </p>
+
+  <div class="table-wrap">
+    <table class="hand">
+      <thead>
+        <tr><th>Génotype</th><th>Phénotype</th><th>Sexe</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="c">X<sup>D</sup>X<sup>D</sup></td><td class="c">femme vue normale</td><td class="c">femme</td></tr>
+        <tr><td class="c">X<sup>D</sup>X<sup>d</sup></td><td class="c">femme porteuse saine</td><td class="c">femme</td></tr>
+        <tr><td class="c">X<sup>d</sup>X<sup>d</sup></td><td class="c">femme daltonienne</td><td class="c">femme</td></tr>
+        <tr><td class="c">X<sup>D</sup>Y</td><td class="c">homme vue normale</td><td class="c">homme</td></tr>
+        <tr><td class="c">X<sup>d</sup>Y</td><td class="c">homme daltonien</td><td class="c">homme</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cross-flow">
+    <div class="parent-card">
+      <span class="ph blue">[normale]</span>
+      <span class="gt">X<sup>D</sup>X<sup>d</sup></span>
+      <span class="lbl">mère porteuse saine</span>
+    </div>
+    <span class="cross-x">×</span>
+    <div class="parent-card">
+      <span class="ph blue">[normal]</span>
+      <span class="gt">X<sup>D</sup>Y</span>
+      <span class="lbl">père sain</span>
+    </div>
+    <span class="flow-arrow">⟶</span>
+    <div class="parent-card f2">
+      <span class="ph blue">1/4 fille normale</span>
+      <span class="ph blue">1/4 fille porteuse</span>
+      <span class="ph red">1/4 garçon daltonien</span>
+      <span class="ph blue">1/4 garçon normal</span>
+      <span class="lbl">seuls les garçons peuvent être atteints ici</span>
+    </div>
+  </div>
+
+  <div class="punnett static xlinked" aria-label="Échiquier X D X d × X D Y">
+    <div class="cell corner" aria-hidden="true"><small>père</small></div>
+    <div class="cell head">X<sup>D</sup></div>
+    <div class="cell head">Y</div>
+    <div class="cell head">X<sup>D</sup></div>
+    <div class="cell gen pheno-A show">X<sup>D</sup>X<sup>D</sup><small>fille normale</small></div>
+    <div class="cell gen pheno-A show">X<sup>D</sup>Y<small>garçon normal</small></div>
+    <div class="cell head">X<sup>d</sup></div>
+    <div class="cell gen pheno-mix show">X<sup>D</sup>X<sup>d</sup><small>fille porteuse</small></div>
+    <div class="cell gen pheno-a show">X<sup>d</sup>Y<small>garçon daltonien</small></div>
+  </div>
+
+  <div class="box box--remember">
+    <span class="box-title">Proportions de ce croisement</span>
+    <p>
+      1/4 fille normale · 1/4 fille porteuse · 1/4 garçon normal · <strong>1/4 garçon daltonien</strong>.<br>
+      Donc <strong>1/4 des enfants sont atteints</strong>, et ce sont <strong>toujours des garçons</strong> dans ce cas précis.
+    </p>
+  </div>
+
+  <h3>L'inverse : père atteint</h3>
+  <p>
+    Un père daltonien <strong>X<sup>d</sup>Y</strong> transmet son X<sup>d</sup> à <strong>toutes ses filles</strong>
+    (qui deviennent donc au moins porteuses) et son Y à ses fils (qui ne reçoivent rien de lui pour ce gène).
+  </p>
+
+  <div class="box box--warn">
+    <span class="box-title">Ne pas confondre</span>
+    <p>
+      Un gène <strong>autosomal</strong> est sur un autosome (22 paires chez l'Homme) : il touche les deux sexes de la même façon.<br>
+      Un gène <strong>gonosomal</strong> est sur X ou Y : sa transmission dépend du sexe de l'individu.<br>
+      ➜ « Un garçon atteint d'une maladie dont le père est sain » → maladie liée à l'X, la mère est porteuse.
+    </p>
+  </div>
+</section>
+
+<!-- ================= 8. MÉTHODE ================= -->
+      <section class="sheet sheet--blue reveal" id="methode">
+        <h2><span class="tag">BAC</span>Méthode pas à pas</h2>
+        <p class="lead">
+          Un exercice de monohybridisme se résout toujours dans le même ordre. Si tu suis ces cinq étapes,
+          tu ne peux pas te perdre.
+        </p>
+
+        <ol class="step-list">
+          <li>
+            <strong>Identifier le caractère et les allèles.</strong>
+            <span>Un seul caractère ? Deux phénotypes opposés ? On note A et a.</span>
+          </li>
+          <li>
+            <strong>Écrire les phénotypes et génotypes des parents.</strong>
+            <span>« Lignée pure » = homozygote. Sinon, génotype inconnu à déterminer.</span>
+          </li>
+          <li>
+            <strong>Déduire la dominance de la F1.</strong>
+            <span>F1 homogène = dominance totale ; F1 hétérogène = parent hétérozygote ou codominance.</span>
+          </li>
+          <li>
+            <strong>Faire la méiose puis l'échiquier.</strong>
+            <span>Gamètes de chaque parent, combinaisons, génotypes, proportions.</span>
+          </li>
+          <li>
+            <strong>Conclure avec les proportions attendues.</strong>
+            <span>Comparer aux résultats expérimentaux (et éventuellement au khi²).</span>
+          </li>
+        </ol>
+
+        <h3>Exercice type corrigé</h3>
+        <div class="box">
+          <p>
+            <strong>Énoncé.</strong> Chez la drosophile, on croise une femelle à corps gris (lignée pure)
+            avec un mâle à corps noir (lignée pure). La F1 est <strong>100 % grise</strong>.
+            On croise les F1 entre eux : on obtient <strong>742 gris</strong> et <strong>258 noirs</strong>
+            sur 1000 individus. Déterminer le mode de transmission.
+          </p>
+        </div>
+
+        <details class="acc">
+          <summary>Voir la correction détaillée</summary>
+          <div class="acc-body">
+            <p><strong>1. Caractère :</strong> couleur du corps. Deux phénotypes : [gris] et [noir].</p>
+            <p><strong>2. F1 homogène 100 % grise :</strong> le gris est dominant (A), le noir récessif (a).
+               Les parents sont des lignées pures : <strong>A/A × a/a</strong>.</p>
+            <p><strong>3. F1 :</strong> tous <strong>A/a</strong>, donc [gris].</p>
+            <p><strong>4. F1 × F1 :</strong> gamètes 50 % A et 50 % a de chaque côté.
+               L'échiquier donne 1/4 A/A, 1/2 A/a, 1/4 a/a.</p>
+            <p><strong>5. Proportions attendues :</strong> 3/4 [gris] et 1/4 [noir], soit 75 % et 25 %.</p>
+            <p><strong>6. Comparaison :</strong> 742/1000 = 74,2 % de gris et 258/1000 = 25,8 % de noirs.
+               Les résultats expérimentaux sont <strong>conformes</strong> aux prévisions théoriques 3 : 1.</p>
+            <p><strong>Conclusion :</strong> transmission d'un seul gène autosomal, dominance totale de l'allèle gris.</p>
+          </div>
+        </details>
+
+        <div class="box box--tip">
+          <span class="box-title">Rédaction attendue</span>
+          <p>Écris toujours : les génotypes des parents → les gamètes → l'échiquier → les proportions →
+             la conclusion. Un schéma propre vaut souvent plus qu'une longue phrase.</p>
+        </div>
+      </section>
+
+      <!-- ================= 8. PIÈGES ================= -->
+      <section class="sheet sheet--orange reveal" id="pieges">
+        <h2><span class="tag">Anti-erreur</span>Pièges &amp; erreurs fréquentes</h2>
+
+        <div class="table-wrap">
+          <table class="hand">
+            <thead>
+              <tr><th>Ce qu'on croit…</th><th>Ce qu'il faut dire</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>« F1 est homogène donc F1 est homozygote. »</td>
+                <td>F1 est homogène mais <strong>hétérozygote A/a</strong>.</td>
+              </tr>
+              <tr>
+                <td>« Le phénotype dominant est le plus fréquent. »</td>
+                <td>Il s'exprime dès qu'il est présent. La fréquence dépend du croisement.</td>
+              </tr>
+              <tr>
+                <td>« 3/4 [A] veut dire 3 individus sur 4 exactement. »</td>
+                <td>C'est une <strong>probabilité théorique</strong> : sur un petit échantillon, on observe des écarts.</td>
+              </tr>
+              <tr>
+                <td>« Un individu [A] est forcément A/A. »</td>
+                <td>Il peut être <strong>A/A ou A/a</strong> : le test-cross permet de trancher.</td>
+              </tr>
+              <tr>
+                <td>« Codominance et dominance intermédiaire, c'est pareil. »</td>
+                <td>Codominance : deux caractères visibles. Intermédiaire : caractère mélangé.</td>
+              </tr>
+              <tr>
+                <td>« La méiose intervient après la fécondation. »</td>
+                <td>Méiose → gamètes, puis fécondation → zygote. L'ordre est essentiel.</td>
+              </tr>
+              <tr>
+                <td>« Un gamète contient les deux allèles du gène. »</td>
+                <td>Un gamète est <strong>haploïde</strong> : un seul allèle par gène.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box box--warn">
+          <span class="box-title">Les 3 réflexes</span>
+          <p>
+            1️⃣ Vérifier le nombre de caractères étudiés.<br>
+            2️⃣ Vérifier si F1 est homogène ou hétérogène.<br>
+            3️⃣ Vérifier la taille de l'échantillon avant de conclure.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= 9. BILAN ================= -->
+      <section class="sheet sheet--red reveal" id="bilan">
+        <h2><span class="tag">Bilan</span>Tout sur une page</h2>
+
+        <div class="mini-grid">
+          <div class="mini"><b>Monohybridisme</b><span>Un seul caractère, un seul couple d'allèles.</span></div>
+          <div class="mini"><b>Dominance totale</b><span>F1 100 % [A] · F2 3/4 [A], 1/4 [a] (3:1).</span></div>
+          <div class="mini"><b>Codominance</b><span>F1 100 % [AB] · F2 1/4, 1/2, 1/4 (1:2:1).</span></div>
+          <div class="mini"><b>Test-cross</b><span>Croiser avec a/a pour révéler A/A ou A/a.</span></div>
+          <div class="mini"><b>Gène létal</b><span>Aᵧ/Aᵧ meurt → 2/3 jaunes, 1/3 agoutis (2:1) chez les naissants.</span></div>
+          <div class="mini"><b>Gonosomal (X)</b><span>Garçon hémizygote : son seul X vient de sa mère.</span></div>
+        </div>
+
+        <div class="box box--remember">
+          <span class="box-title">Les formules à réciter</span>
+          <p>
+            <span class="formula">F2 = <span class="frac"><span>3</span><span>4</span></span> [A] + <span class="frac"><span>1</span><span>4</span></span> [a]</span>
+            <span class="formula">A/a × a/a → <span class="frac"><span>1</span><span>2</span></span> [A] + <span class="frac"><span>1</span><span>2</span></span> [a]</span>
+          </p>
+        </div>
+
+        <p style="font-family:var(--font-ui);color:var(--ink-soft);font-size:.92rem">
+          💡 Moyen mnémotechnique : <strong>« 3-1 en dominant, 1-2-1 en codominant, 2-1 si un gène létal tue. »</strong>
+        </p>
+      </section>
+
+      <!-- ================= QCM ================= -->
+      <section class="sheet sheet--green reveal" id="quiz">
+        <h2><span class="tag">Teste-toi</span>QCM — Monohybridisme</h2>
+        <p class="lead">10 questions, une seule bonne réponse. Ton meilleur score est enregistré côté serveur.</p>
+        <div id="quiz-app" data-lesson="monohybridisme"></div>
+      </section>
+
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/punnett.js') }}"></script>
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+{% endblock %}

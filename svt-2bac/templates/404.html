@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Page introuvable — SVT 2BAC{% endblock %}
+
+{% block content %}
+<div class="wrap">
+  <section class="hero">
+    <span class="eyebrow">Erreur 404</span>
+    <h1>Oups… cette page<br>a <span class="accent">disparu</span></h1>
+    <p class="sub">Comme un chromosome sans son centromère, elle s'est perdue en route.</p>
+    <p style="margin-top:26px">
+      <a class="btn btn--blue" href="{{ url_for('home') }}">← Retour au tableau blanc</a>
+    </p>
+    <div class="lesson-grid" style="margin-top:44px">
+      {% for l in lessons %}
+        <a class="lesson-card" href="{{ url_for('lesson', slug=l.slug) }}">
+          <span class="num">CHAPITRE {{ l.num }}</span>
+          <h2>{{ l.title }}</h2>
+          <div class="subtitle">{{ l.subtitle }}</div>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}

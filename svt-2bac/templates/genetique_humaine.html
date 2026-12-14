@@ -1,0 +1,896 @@
+{% extends "base.html" %}
+{% block title %}Génétique humaine — SVT 2BAC{% endblock %}
+{% block bodyclass %}genetique{% endblock %}
+
+{% block content %}
+<div class="wrap">
+
+  <header class="lesson-hero">
+    <div class="crumb"><a href="{{ url_for('home') }}">Accueil</a> › Chapitre {{ lesson.num }}</div>
+    <span class="kicker">Chapitre {{ lesson.num }} · Génétique</span>
+    <h1>{{ lesson.title }}</h1>
+    <p class="lede">{{ lesson.description }}</p>
+    <div class="meta">
+      <span class="chip chip--green">🌳 Arbres &amp; caryotypes</span>
+      <span class="chip">⏱ ≈ 35 min de lecture</span>
+      <span class="chip">📝 QCM de 8 questions</span>
+      <a class="video-link" href="{{ lesson.video }}" target="_blank" rel="noopener">▶ Voir la vidéo source</a>
+      <button class="btn btn--ghost" onclick="window.print()" style="padding:4px 12px;font-size:.85rem">🖨 Imprimer</button>
+    </div>
+  </header>
+
+  <div class="lesson-layout">
+
+    <aside class="toc" aria-label="Sommaire du cours">
+      <h2>Sommaire</h2>
+      <ol>
+        {% for anchor, title in lesson.sections %}
+          <li><a href="#{{ anchor }}">{{ title }}</a></li>
+        {% endfor %}
+      </ol>
+    </aside>
+
+    <div class="content">
+
+      <!-- ================= 1. OUTILS ================= -->
+      <section class="sheet sheet--green reveal" id="outils">
+        <h2><span class="tag">Base</span>Les outils de la génétique humaine</h2>
+        <p class="lead">
+          Chez l'Homme, impossible de faire des croisements dirigés comme avec les pois de Mendel :
+          ce serait contraire à l'éthique. Le généticien travaille donc <strong>à partir de familles réelles</strong>,
+          avec trois outils principaux.
+        </p>
+
+        <div class="mini-grid">
+          <div class="mini">
+            <b>🌳 L'arbre généalogique</b>
+            <span>Reconstituer une famille sur plusieurs générations et suivre la maladie de génération en génération.</span>
+          </div>
+          <div class="mini">
+            <b>🧫 Le caryotype</b>
+            <span>Photographier et classer les 46 chromosomes pour repérer une anomalie de nombre ou de structure.</span>
+          </div>
+          <div class="mini">
+            <b>🧬 L'électrophorèse</b>
+            <span>Séparer les fragments d'ADN pour identifier les allèles d'un gène et préciser un génotype.</span>
+          </div>
+        </div>
+
+        <h3>Pourquoi est-ce si difficile d'étudier l'hérédité humaine ?</h3>
+        <div class="table-wrap">
+          <table class="hand">
+            <thead>
+              <tr><th>Difficulté</th><th>Conséquence pour le généticien</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Pas de croisements orientés</strong></td>
+                <td>On ne choisit pas les parents : on observe seulement les familles existantes.</td>
+              </tr>
+              <tr>
+                <td><strong>Générations longues</strong> (20–30 ans)</td>
+                <td>Une étude sur trois générations peut prendre un siècle.</td>
+              </tr>
+              <tr>
+                <td><strong>Faible descendance</strong></td>
+                <td>Les proportions théoriques (3/4, 1/4…) restent des probabilités.</td>
+              </tr>
+              <tr>
+                <td><strong>2n = 46 chromosomes</strong></td>
+                <td>Beaucoup de gènes, donc beaucoup de combinaisons possibles.</td>
+              </tr>
+              <tr>
+                <td><strong>Pas de lignées pures</strong></td>
+                <td>Le brassage permanent rend les génotypes souvent incertains.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box box--def">
+          <span class="box-title">Ce que demande le cadre de référence</span>
+          <p>
+            Savoir <strong>analyser et interpréter</strong> des données d'arbres généalogiques et de caryotypes,
+            en déduire le <strong>mode de transmission</strong> (maladie non liée ou liée au sexe, anomalie
+            chromosomique), interpréter les résultats des <strong>techniques appropriées</strong> (électrophorèse,
+            diagnostic prénatal) et <strong>expliquer les anomalies</strong> à partir des données.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= 2. ARBRE GÉNÉALOGIQUE ================= -->
+      <section class="sheet sheet--blue reveal" id="pedigree">
+        <h2><span class="tag">Outil n°1</span>Lire un arbre généalogique</h2>
+        <p class="lead">
+          L'arbre généalogique (ou <em>pedigree</em>) utilise des symboles universels. Avant de raisonner,
+          il faut savoir le lire : c'est souvent là que se perdent les points au BAC.
+        </p>
+
+        <div class="legend-grid">
+          <div class="legend-item"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="9" y="9" width="26" height="26" rx="2" /></svg><span>Carré = garçon / homme</span></div>
+          <div class="legend-item"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="13" /></svg><span>Cercle = fille / femme</span></div>
+          <div class="legend-item"><svg viewBox="0 0 44 44" aria-hidden="true"><rect class="filled" x="9" y="9" width="26" height="26" rx="2" /></svg><span>Symbole plein = atteint</span></div>
+          <div class="legend-item"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="13" /><circle class="dot" cx="22" cy="22" r="4" /></svg><span>Point central = porteur sain</span></div>
+          <div class="legend-item"><svg viewBox="0 0 52 44" aria-hidden="true"><path d="M4 22h18M34 22h14" /><path class="dbl" d="M22 17c8-8 16-8 24 0" /><path class="dbl" d="M22 27c8 8 16 8 24 0" /></svg><span>Double trait = consanguinité</span></div>
+          <div class="legend-item"><svg viewBox="0 0 52 44" aria-hidden="true"><path d="M4 22h20M30 22h16" /><path d="M22 22l10-10M22 22l10 10" /></svg><span>Union et descendance</span></div>
+        </div>
+
+        <div class="box box--tip">
+          <span class="box-title">Les conventions à écrire sur ta copie</span>
+          <p>
+            Les générations se notent <strong>I, II, III…</strong> et les individus <strong>I₁, I₂, II₁…</strong>
+            de gauche à droite. On précise toujours la légende : <strong>carré = homme</strong>,
+            <strong>cercle = femme</strong>, <strong>symbole plein = atteint</strong>.
+          </p>
+        </div>
+
+        <h3>À toi de lire : clique sur un individu 👆</h3>
+        <p>
+          Deux familles sont proposées. Change d'arbre, puis clique sur un symbole pour afficher son
+          phénotype, son génotype et le raisonnement.
+        </p>
+
+        <div class="pedigree-toolbar">
+          <div class="mini-tabs" role="tablist" aria-label="Choisir un arbre généalogique">
+            <button class="mini-tab is-active" type="button" role="tab" aria-selected="true" data-target="ped-ar">Autosomique récessive</button>
+            <button class="mini-tab" type="button" role="tab" aria-selected="false" data-target="ped-xr">Liée à l'X récessive</button>
+          </div>
+          <button class="btn btn--ghost" type="button" id="toggleGenotypes" aria-pressed="false">👁 Afficher les génotypes</button>
+        </div>
+
+        <div class="pedigree-stage">
+          <!-- Arbre A : albinisme autosomique récessif -->
+          <svg class="pedigree is-active" id="ped-ar" viewBox="0 0 620 285" role="img"
+               aria-label="Arbre généalogique d'une famille touchée par l'albinisme, maladie autosomique récessive.">
+            <text class="gen-label" x="18" y="76">I</text>
+            <text class="gen-label" x="18" y="196">II</text>
+
+            <g class="links">
+              <line x1="239" y1="70" x2="321" y2="70" />
+              <line x1="280" y1="70" x2="280" y2="125" />
+              <line x1="170" y1="125" x2="390" y2="125" />
+              <line x1="170" y1="125" x2="170" y2="165" />
+              <line x1="280" y1="125" x2="280" y2="165" />
+              <line x1="390" y1="125" x2="390" y2="165" />
+            </g>
+
+            <g class="person" data-person="I1" data-sex="M" data-pheno="[A] sain" data-geno="A/a — porteur sain"
+               data-note="Parent sain, mais porteur de l'allèle a. Il a transmis cet allèle à son enfant atteint." tabindex="0" role="button" aria-label="I1, homme sain, porteur A/a">
+              <rect class="symbol carrier" x="201" y="51" width="38" height="38" rx="3" />
+              <circle class="carrier-dot" cx="220" cy="70" r="4.5" />
+              <text class="pid" x="220" y="116">I₁</text>
+              <text class="geno-label" x="220" y="44">A/a</text>
+            </g>
+            <g class="person" data-person="I2" data-sex="F" data-pheno="[A] saine" data-geno="A/a — porteuse saine"
+               data-note="Parent saine, mais porteuse de l'allèle a. Elle a transmis cet allèle à son enfant atteint." tabindex="0" role="button" aria-label="I2, femme saine, porteuse A/a">
+              <circle class="symbol carrier" cx="340" cy="70" r="19" />
+              <circle class="carrier-dot" cx="340" cy="70" r="4.5" />
+              <text class="pid" x="340" y="116">I₂</text>
+              <text class="geno-label" x="340" y="44">A/a</text>
+            </g>
+
+            <g class="person" data-person="II1" data-sex="F" data-pheno="[a] atteinte" data-geno="a/a — homozygote récessif"
+               data-note="Seule enfant atteinte. Elle a reçu a de chaque parent : comme les parents sont sains, l'allèle a est récessif." tabindex="0" role="button" aria-label="II1, fille atteinte, a/a">
+              <circle class="symbol affected" cx="170" cy="184" r="19" />
+              <text class="pid" x="170" y="230">II₁</text>
+              <text class="geno-label" x="170" y="157">a/a</text>
+              <path class="proband" d="M146 148l-14-18" />
+              <path class="proband-head" d="M132 130l-2-8 8 1z" />
+            </g>
+            <g class="person" data-person="II2" data-sex="M" data-pheno="[A] sain" data-geno="A/A ou A/a"
+               data-note="Phénotype sain, mais son génotype reste incertain : il peut être A/A ou porteur A/a. Un test de l'ADN pourrait trancher." tabindex="0" role="button" aria-label="II2, garçon sain, génotype A/A ou A/a">
+              <rect class="symbol" x="261" y="165" width="38" height="38" rx="3" />
+              <text class="pid" x="280" y="230">II₂</text>
+              <text class="geno-label" x="280" y="157">A/?</text>
+            </g>
+            <g class="person" data-person="II3" data-sex="F" data-pheno="[A] saine" data-geno="A/A ou A/a"
+               data-note="Phénotype sain, génotype incertain : A/A ou porteuse A/a. C'est le cas typique d'un enfant sain de parents hétérozygotes." tabindex="0" role="button" aria-label="II3, fille saine, génotype A/A ou A/a">
+              <circle class="symbol" cx="390" cy="184" r="19" />
+              <text class="pid" x="390" y="230">II₃</text>
+              <text class="geno-label" x="390" y="157">A/?</text>
+            </g>
+
+            <text class="ped-note" x="310" y="267">Deux parents sains + un enfant atteint → allèle récessif.</text>
+          </svg>
+
+          <!-- Arbre B : hémophilie liée à l'X récessive -->
+          <svg class="pedigree" id="ped-xr" viewBox="0 0 620 285" role="img"
+               aria-label="Arbre généalogique d'une famille touchée par l'hémophilie, maladie récessive liée au chromosome X.">
+            <text class="gen-label" x="18" y="76">I</text>
+            <text class="gen-label" x="18" y="196">II</text>
+
+            <g class="links">
+              <line x1="239" y1="70" x2="321" y2="70" />
+              <line x1="280" y1="70" x2="280" y2="125" />
+              <line x1="170" y1="125" x2="390" y2="125" />
+              <line x1="170" y1="125" x2="170" y2="165" />
+              <line x1="280" y1="125" x2="280" y2="165" />
+              <line x1="390" y1="125" x2="390" y2="165" />
+            </g>
+
+            <g class="person" data-person="I1" data-sex="M" data-pheno="[A] sain" data-geno="X^A Y"
+               data-note="Père sain. Il transmet son X^A à ses filles et son Y à ses fils : il ne transmet donc jamais la maladie à ses garçons." tabindex="0" role="button" aria-label="I1, homme sain, X A Y">
+              <rect class="symbol" x="201" y="51" width="38" height="38" rx="3" />
+              <text class="pid" x="220" y="116">I₁</text>
+              <text class="geno-label" x="220" y="44">X^A Y</text>
+            </g>
+            <g class="person" data-person="I2" data-sex="F" data-pheno="[A] saine" data-geno="X^A X^a — porteuse saine"
+               data-note="Mère saine, mais porteuse de l'allèle X^a. Elle transmet X^a à la moitié de ses garçons, qui sont alors atteints." tabindex="0" role="button" aria-label="I2, femme saine, porteuse X A X a">
+              <circle class="symbol carrier" cx="340" cy="70" r="19" />
+              <circle class="carrier-dot" cx="340" cy="70" r="4.5" />
+              <text class="pid" x="340" y="116">I₂</text>
+              <text class="geno-label" x="340" y="44">X^A X^a</text>
+            </g>
+
+            <g class="person" data-person="II1" data-sex="M" data-pheno="[a] atteint" data-geno="X^a Y"
+               data-note="Garçon atteint : il a reçu X^a de sa mère et Y de son père. C'est le cas classique d'un garçon hémophile né de parents sains." tabindex="0" role="button" aria-label="II1, garçon atteint, X a Y">
+              <rect class="symbol affected" x="151" y="165" width="38" height="38" rx="3" />
+              <text class="pid" x="170" y="230">II₁</text>
+              <text class="geno-label" x="170" y="157">X^a Y</text>
+              <path class="proband" d="M146 148l-14-18" />
+              <path class="proband-head" d="M132 130l-2-8 8 1z" />
+            </g>
+            <g class="person" data-person="II2" data-sex="F" data-pheno="[A] saine" data-geno="X^A X^A ou X^A X^a"
+               data-note="Fille saine : elle a reçu X^A de son père. Elle peut être non porteuse (X^A X^A) ou porteuse (X^A X^a) selon l'X reçu de sa mère." tabindex="0" role="button" aria-label="II2, fille saine, X A X A ou X A X a">
+              <circle class="symbol" cx="280" cy="184" r="19" />
+              <text class="pid" x="280" y="230">II₂</text>
+              <text class="geno-label" x="280" y="157">X^A X^?</text>
+            </g>
+            <g class="person" data-person="II3" data-sex="M" data-pheno="[A] sain" data-geno="X^A Y"
+               data-note="Garçon sain : il a reçu X^A de sa mère et Y de son père. La maladie ne touche que les garçons qui reçoivent X^a." tabindex="0" role="button" aria-label="II3, garçon sain, X A Y">
+              <rect class="symbol" x="371" y="165" width="38" height="38" rx="3" />
+              <text class="pid" x="390" y="230">II₃</text>
+              <text class="geno-label" x="390" y="157">X^A Y</text>
+            </g>
+
+            <text class="ped-note" x="310" y="267">Seuls les garçons sont atteints : transmission récessive liée à l'X.</text>
+          </svg>
+        </div>
+
+        <div class="pedigree-info" id="pedigreeInfo" aria-live="polite">
+          <span class="pedigree-info__hint">👆 Clique sur un individu pour afficher son génotype.</span>
+        </div>
+
+        <div class="box box--remember">
+          <span class="box-title">Le réflexe qui sauve</span>
+          <p>
+            Un <strong>garçon atteint</strong> a reçu son X de sa <strong>mère</strong> : si le père est sain,
+            la mère est forcément <strong>porteuse</strong>. C'est pour cela que l'hémophilie et la myopathie
+            de Duchenne touchent surtout les garçons.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= 3. MÉTHODE ================= -->
+      <section class="sheet sheet--orange reveal" id="methode">
+        <h2><span class="tag">BAC</span>La méthode : quel mode de transmission ?</h2>
+        <p class="lead">
+          On te donne un arbre, parfois un caryotype ou un gel, et on demande de conclure.
+          Suis toujours le même ordre : <strong>dominance → chromosome → génotypes → probabilité</strong>.
+        </p>
+
+        <div class="table-wrap">
+          <table class="hand">
+            <thead>
+              <tr><th>Ce que montre l'arbre</th><th>Conclusion logique</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Deux parents <strong>sains</strong> ont un enfant <strong>atteint</strong></td>
+                <td>Allèle <strong>récessif</strong> (les parents sont porteurs sains).</td>
+              </tr>
+              <tr>
+                <td>Chaque enfant atteint a <strong>au moins un parent atteint</strong>, sur plusieurs générations</td>
+                <td>Allèle probablement <strong>dominant</strong>.</td>
+              </tr>
+              <tr>
+                <td>Un homme atteint a <strong>toutes ses filles atteintes</strong> et aucun fils atteint</td>
+                <td><strong>Dominant lié à l'X</strong>.</td>
+              </tr>
+              <tr>
+                <td>Un homme atteint n'a <strong>aucun fils atteint</strong>, mais ses filles peuvent être porteuses</td>
+                <td><strong>Récessif lié à l'X</strong> possible (le père donne Y à ses fils).</td>
+              </tr>
+              <tr>
+                <td>Une femme atteinte a <strong>tous ses fils atteints</strong></td>
+                <td><strong>Récessif lié à l'X</strong> (les fils reçoivent son X).</td>
+              </tr>
+              <tr>
+                <td>Seuls les hommes sont atteints, et la maladie vient des mères porteuses</td>
+                <td><strong>Récessif lié à l'X</strong> (ou Y si père → tous les fils).</td>
+              </tr>
+              <tr>
+                <td>Un père atteint a une <strong>fille saine</strong> (maladie supposée dominante)</td>
+                <td>Ce n'est <strong>pas dominant lié à l'X</strong> : c'est autosomal.</td>
+              </tr>
+              <tr>
+                <td>Une mère atteinte a un <strong>fils sain</strong> (maladie supposée récessive)</td>
+                <td>Ce n'est <strong>pas récessif lié à l'X</strong> : c'est autosomal.</td>
+              </tr>
+              <tr>
+                <td>Les deux sexes sont touchés avec des probabilités comparables</td>
+                <td>Le gène est probablement <strong>autosomique</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ol class="step-list">
+          <li><strong>Repérer les atteints et les sains.</strong><span>Écris la légende et les numéros des individus concernés.</span></li>
+          <li><strong>Déterminer la dominance.</strong><span>Parents sains → enfant atteint = récessif. Transmission continue = dominant.</span></li>
+          <li><strong>Localiser le gène.</strong><span>Autosome ou X ? Utilise les règles homme/femme ci-dessus.</span></li>
+          <li><strong>Écrire les génotypes.</strong><span>Commence par les atteints, puis remonte aux parents, puis aux individus certains.</span></li>
+          <li><strong>Calculer avec un échiquier.</strong><span>Une probabilité se justifie toujours par les gamètes et les cases.</span></li>
+        </ol>
+
+        <div class="box box--warn">
+          <span class="box-title">Piège classique</span>
+          <p>
+            « La maladie est présente à chaque génération » ne suffit pas à prouver la dominance : une maladie
+            récessive fréquente peut aussi apparaître souvent. Cherche toujours un <strong>contre-exemple</strong>
+            (parent sain + enfant atteint, ou père atteint + fille saine).
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= 4. AUTOSOMIQUE ================= -->
+      <section class="sheet sheet--blue reveal" id="autosomique">
+        <h2><span class="tag">Mode 1</span>Maladies autosomiques</h2>
+        <p class="lead">
+          Le gène est porté par un <strong>autosome</strong> (chromosome non sexuel). Les deux sexes sont touchés
+          de la même façon, et un père atteint peut avoir un fils atteint.
+        </p>
+
+        <div class="mini-grid">
+          <div class="mini">
+            <b>Récessive</b>
+            <span>Il faut <strong>deux allèles a</strong> pour être atteint. Les parents A/a sont sains mais porteurs.
+            Exemples : albinisme, drépanocytose, mucoviscidose.</span>
+          </div>
+          <div class="mini">
+            <b>Dominante</b>
+            <span>Un seul allèle A suffit. Chaque enfant d'un parent A/a a <strong>1 chance sur 2</strong> d'être atteint.
+            Exemple : neurofibromatose de type 1.</span>
+          </div>
+        </div>
+
+        <h3>Exemple 1 — Albinisme (récessive)</h3>
+        <p>
+          L'albinisme est dû à l'absence de mélanine. Deux parents sains peuvent avoir un enfant albinos :
+          ils sont tous les deux <strong>A/a</strong>. L'enfant atteint est <strong>a/a</strong>.
+        </p>
+
+        <div class="cross-flow">
+          <div class="parent-card">
+            <span class="ph red">[A]</span>
+            <span class="gt">A/a</span>
+            <span class="lbl">père porteur sain</span>
+          </div>
+          <span class="cross-x">×</span>
+          <div class="parent-card">
+            <span class="ph red">[A]</span>
+            <span class="gt">A/a</span>
+            <span class="lbl">mère porteuse saine</span>
+          </div>
+          <span class="flow-arrow">⟶</span>
+          <div class="parent-card f1">
+            <span class="ph red">3/4 [A]</span>
+            <span class="ph green">1/4 [a]</span>
+            <span class="lbl">1/4 albinos · 1/2 porteurs sains</span>
+          </div>
+        </div>
+
+        <div class="punnett static" aria-label="Échiquier A/a × A/a">
+          <div class="cell corner" aria-hidden="true"></div>
+          <div class="cell head">A</div>
+          <div class="cell head">a</div>
+          <div class="cell head">A</div>
+          <div class="cell gen pheno-A show">A/A</div>
+          <div class="cell gen pheno-A show">A/a</div>
+          <div class="cell head">a</div>
+          <div class="cell gen pheno-A show">A/a</div>
+          <div class="cell gen pheno-a show">a/a</div>
+        </div>
+
+        <div class="box box--tip">
+          <span class="box-title">Probabilité conditionnelle</span>
+          <p>
+            Sachant qu'un enfant est <strong>sain</strong>, la probabilité qu'il soit porteur est
+            <strong>2/3</strong> (il reste A/A, A/a, A/a : deux cas sur trois). C'est une question classique
+            du BAC : ne réponds pas 1/2 trop vite.
+          </p>
+        </div>
+
+        <h3>Exemple 2 — Neurofibromatose (dominante)</h3>
+        <p>
+          La neurofibromatose de type 1 est une maladie dominante : un parent atteint hétérozygote
+          <strong>M/m</strong> transmet la maladie à <strong>1 enfant sur 2</strong> en moyenne, garçon ou fille.
+        </p>
+
+        <div class="table-wrap">
+          <table class="hand">
+            <thead>
+              <tr><th>Croisement</th><th>Génotypes possibles</th><th>Phénotypes attendus</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>M/m × m/m</strong></td>
+                <td class="c">1/2 M/m · 1/2 m/m</td>
+                <td class="c">1/2 [M] · 1/2 [m]</td>
+              </tr>
+              <tr>
+                <td><strong>m/m × m/m</strong></td>
+                <td class="c">100 % m/m</td>
+                <td class="c">100 % [m]</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box box--def">
+          <span class="box-title">Ne pas confondre</span>
+          <p>
+            <strong>Maladie autosomique</strong> : le gène est sur un autosome.
+            <strong>Maladie gonosomique</strong> : le gène est sur X ou Y. Une maladie autosomique peut toucher
+            les deux sexes, même si, dans une famille donnée, elle semble toucher surtout des filles ou des garçons.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= 5. GONOSOMIQUE ================= -->
+      <section class="sheet sheet--red reveal" id="gonosomique">
+        <h2><span class="tag">Mode 2</span>Maladies liées au sexe</h2>
+        <p class="lead">
+          Le gène est porté par un <strong>chromosome sexuel</strong>, presque toujours l'<strong>X</strong>.
+          La transmission dépend donc du sexe : les garçons n'ont qu'un seul X, ils sont <strong>hémizygotes</strong>.
+        </p>
+
+        <div class="box box--remember">
+          <span class="box-title">La règle des chromosomes sexuels</span>
+          <p>
+            La mère donne <strong>X</strong> à tous ses enfants. Le père donne <strong>X à ses filles</strong>
+            et <strong>Y à ses fils</strong>. Conséquence : un père <em>ne transmet jamais son X à son fils</em>,
+            et un fils <em>reçoit toujours son X de sa mère</em>.
+          </p>
+        </div>
+
+        <h3>1. Récessive liée à l'X : hémophilie, daltonisme, Duchenne</h3>
+        <p>
+          Une mère porteuse <strong>X<sup>A</sup>X<sup>a</sup></strong> est saine. Un père sain est
+          <strong>X<sup>A</sup>Y</strong>. Leurs garçons ont une chance sur deux de recevoir X<sup>a</sup> :
+          la maladie touche surtout les garçons.
+        </p>
+
+        <div class="punnett static xlinked" aria-label="Échiquier X A X a × X A Y">
+          <div class="cell corner" aria-hidden="true"><small>père</small></div>
+          <div class="cell head">X<sup>A</sup></div>
+          <div class="cell head">Y</div>
+          <div class="cell head">X<sup>A</sup></div>
+          <div class="cell gen pheno-A show">X<sup>A</sup>X<sup>A</sup><small>fille saine</small></div>
+          <div class="cell gen pheno-A show">X<sup>A</sup>Y<small>garçon sain</small></div>
+          <div class="cell head">X<sup>a</sup></div>
+          <div class="cell gen pheno-A show">X<sup>A</sup>X<sup>a</sup><small>fille porteuse</small></div>
+          <div class="cell gen pheno-a show">X<sup>a</sup>Y<small>garçon atteint</small></div>
+        </div>
+
+        <div class="box box--remember">
+          <span class="box-title">Lecture</span>
+          <p>
+            1/4 fille saine · 1/4 fille porteuse · 1/4 garçon sain · 1/4 garçon atteint.
+            <br>Donc <strong>1/4 des enfants sont atteints</strong>, et ce sont toujours des garçons.
+          </p>
+        </div>
+
+        <h3>2. Dominante liée à l'X : rachitisme vitaminorésistant</h3>
+        <p>
+          Un père atteint <strong>X<sup>A</sup>Y</strong> transmet son X malade à <strong>toutes ses filles</strong>
+          et son Y à ses fils. Toutes les filles sont atteintes, aucun garçon ne l'est.
+        </p>
+
+        <div class="cross-flow">
+          <div class="parent-card">
+            <span class="ph red">[A]</span>
+            <span class="gt">X<sup>A</sup>Y</span>
+            <span class="lbl">père atteint</span>
+          </div>
+          <span class="cross-x">×</span>
+          <div class="parent-card">
+            <span class="ph green">[a]</span>
+            <span class="gt">X<sup>a</sup>X<sup>a</sup></span>
+            <span class="lbl">mère saine</span>
+          </div>
+          <span class="flow-arrow">⟶</span>
+          <div class="parent-card f1">
+            <span class="ph red">100 % filles [A]</span>
+            <span class="ph green">100 % garçons [a]</span>
+            <span class="lbl">X<sup>A</sup>X<sup>a</sup> et X<sup>a</sup>Y</span>
+          </div>
+        </div>
+
+        <h3>3. Liée à l'Y : hypertrichose des oreilles</h3>
+        <p>
+          Le gène est porté par Y : seuls les hommes sont atteints, et un père atteint transmet la maladie
+          à <strong>tous ses fils</strong>. Les filles ne sont jamais atteintes et ne sont pas conductrices.
+        </p>
+
+        <div class="table-wrap">
+          <table class="hand">
+            <thead>
+              <tr><th>Maladie</th><th>Mode</th><th>Particularité</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Hémophilie</strong></td><td>X récessif</td><td>Garçons atteints, filles porteuses saines.</td></tr>
+              <tr><td><strong>Myopathie de Duchenne</strong></td><td>X récessif</td><td>Atteinte des garçons, évolution sévère.</td></tr>
+              <tr><td><strong>Daltonisme</strong></td><td>X récessif</td><td>Confusion rouge/vert, plus fréquent chez les garçons.</td></tr>
+              <tr><td><strong>Rachitisme vitaminorésistant</strong></td><td>X dominant</td><td>Père atteint → toutes les filles atteintes.</td></tr>
+              <tr><td><strong>Hypertrichose des oreilles</strong></td><td>Y</td><td>Père atteint → tous les fils atteints.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box box--warn">
+          <span class="box-title">Erreur à éviter</span>
+          <p>
+            Une fille peut être atteinte d'une maladie récessive liée à l'X, mais c'est rare : il faut que son père
+            soit atteint <em>et</em> que sa mère soit porteuse. Ne conclus pas « fille = jamais atteinte ».
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= 6. CARYOTYPE ================= -->
+      <section class="sheet sheet--green reveal" id="caryotype">
+        <h2><span class="tag">Outil n°2</span>Le caryotype humain</h2>
+        <p class="lead">
+          Le caryotype est la <strong>photographie classée</strong> des chromosomes d'une cellule en métaphase.
+          On les range par paires, de la plus grande à la plus petite : 22 paires d'autosomes + 1 paire de
+          chromosomes sexuels.
+        </p>
+
+        <div class="mini-grid">
+          <div class="mini"><b>Femme</b><span><strong>46,XX</strong> : 44 autosomes + XX.</span></div>
+          <div class="mini"><b>Homme</b><span><strong>46,XY</strong> : 44 autosomes + XY.</span></div>
+          <div class="mini"><b>Formule</b><span>On écrit le nombre total, les chromosomes sexuels, puis les anomalies : <strong>47,XX,+21</strong>.</span></div>
+        </div>
+
+        <div class="box box--tip">
+          <span class="box-title">Comment on repère une anomalie</span>
+          <p>
+            On compte d'abord les chromosomes, puis on vérifie chaque paire. Une paire avec <strong>3 chromosomes</strong>
+            = trisomie ; une paire avec <strong>1 seul chromosome</strong> = monosomie. Une différence de taille
+            ou de forme sur un chromosome = anomalie structurale.
+          </p>
+        </div>
+
+        <h3>Laboratoire : construis le caryotype 🧫</h3>
+        <p>Choisis une formule et observe les chromosomes. Les paires anormales sont surlignées.</p>
+
+        <div class="karyo-lab" id="karyoLab">
+          <p class="print-only karyo-print-title">Laboratoire : construis le caryotype 🧫</p>
+          <div class="lab-controls">
+            <label for="karyoSelect">Caryotype à afficher
+              <select id="karyoSelect">
+                <option value="normal-f" selected>Femme normale — 46,XX</option>
+                <option value="normal-m">Homme normal — 46,XY</option>
+                <option value="t21-f">Trisomie 21 (fille) — 47,XX,+21</option>
+                <option value="t21-m">Trisomie 21 (garçon) — 47,XY,+21</option>
+                <option value="turner">Syndrome de Turner — 45,X</option>
+                <option value="klinefelter">Syndrome de Klinefelter — 47,XXY</option>
+              </select>
+            </label>
+          </div>
+          <div class="karyo-grid" id="karyoGrid" aria-live="polite"></div>
+          <div class="karyo-panel" id="karyoPanel" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ================= 7. ANOMALIES ================= -->
+      <section class="sheet sheet--orange reveal" id="anomalies">
+        <h2><span class="tag">Pathologies</span>Anomalies chromosomiques &amp; conséquences</h2>
+        <p class="lead">
+          Une anomalie chromosomique touche le <strong>nombre</strong> ou la <strong>structure</strong> des chromosomes.
+          Elle apparaît souvent lors de la méiose, à cause d'une <strong>non-disjonction</strong>.
+        </p>
+
+        <figure class="figure reveal">
+          <svg viewBox="0 0 720 260" role="img" aria-label="Schéma d'une non-disjonction en méiose I : un gamète reçoit deux chromosomes 21, l'autre aucun ; la fécondation avec un gamète normal donne une trisomie 21.">
+            <g class="draw" stroke="#1b1b1b" fill="none" stroke-width="3" stroke-linecap="round" filter="url(#wobble)">
+              <ellipse cx="95" cy="125" rx="66" ry="60" stroke="#1d4ed8" />
+              <path d="M80 93v58M110 93v58" stroke="#e11d2e" stroke-width="5" />
+              <path d="M95 125h0" stroke="#1b1b1b" />
+            </g>
+            <text x="95" y="212" text-anchor="middle" font-family="Caveat, cursive" font-size="23">cellule 2n</text>
+            <text x="95" y="236" text-anchor="middle" font-family="Caveat, cursive" font-size="20" fill="#e11d2e">non-disjonction</text>
+
+            <g class="draw" stroke="#4a4a4a" fill="none" stroke-width="3" stroke-linecap="round">
+              <path d="M168 82c34-34 62-38 88-24" stroke-dasharray="6 8" />
+              <path d="M248 52l12 8-10 12" />
+              <path d="M168 168c34 34 62 38 88 24" stroke-dasharray="6 8" />
+              <path d="M248 198l12-8-10-12" />
+            </g>
+
+            <g class="draw" stroke="#1b1b1b" fill="none" stroke-width="3" stroke-linecap="round">
+              <ellipse cx="315" cy="58" rx="46" ry="34" stroke="#e11d2e" />
+              <path d="M297 40v36M315 40v36M333 40v36" stroke="#e11d2e" stroke-width="4" />
+              <ellipse cx="315" cy="197" rx="46" ry="34" stroke="#15803d" />
+              <path d="M315 181v32" stroke="#15803d" stroke-width="4" />
+            </g>
+            <text x="315" y="25" text-anchor="middle" font-family="Caveat, cursive" font-size="22" fill="#e11d2e">gamète n+1</text>
+            <text x="315" y="251" text-anchor="middle" font-family="Caveat, cursive" font-size="22" fill="#15803d">gamète n−1</text>
+
+            <g class="draw" stroke="#4a4a4a" fill="none" stroke-width="3" stroke-linecap="round">
+              <path d="M369 58h82" stroke-dasharray="6 8" />
+              <path d="M441 50l12 8-12 8" />
+            </g>
+
+            <g class="draw" stroke="#1b1b1b" fill="none" stroke-width="3" stroke-linecap="round">
+              <ellipse cx="570" cy="58" rx="76" ry="42" stroke="#ea580c" />
+              <path d="M540 40v36M558 40v36M576 40v36M594 40v36" stroke="#e11d2e" stroke-width="4" />
+            </g>
+            <text x="570" y="25" text-anchor="middle" font-family="Caveat, cursive" font-size="22" fill="#ea580c">zygote 2n+1 = trisomie</text>
+            <text x="570" y="120" text-anchor="middle" font-family="Caveat, cursive" font-size="21">+ un gamète normal n</text>
+
+            <g class="draw" stroke="#4a4a4a" fill="none" stroke-width="3" stroke-linecap="round">
+              <path d="M369 197h82" stroke-dasharray="6 8" />
+              <path d="M441 189l12 8-12 8" />
+            </g>
+            <g class="draw" stroke="#1b1b1b" fill="none" stroke-width="3" stroke-linecap="round">
+              <ellipse cx="570" cy="197" rx="70" ry="38" stroke="#7c3aed" />
+              <path d="M558 181v32" stroke="#7c3aed" stroke-width="4" />
+            </g>
+            <text x="570" y="251" text-anchor="middle" font-family="Caveat, cursive" font-size="21" fill="#7c3aed">zygote 2n−1 = monosomie</text>
+          </svg>
+          <figcaption>La non-disjonction en méiose I produit des gamètes déséquilibrés ; la fécondation crée une aneuploïdie.</figcaption>
+        </figure>
+
+        <h3>Anomalies numériques</h3>
+        <div class="table-wrap">
+          <table class="hand">
+            <thead>
+              <tr><th>Syndrome</th><th>Caryotype</th><th>Sexe</th><th>Conséquences principales</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Trisomie 21</strong></td>
+                <td class="c">47,XX,+21<br>47,XY,+21</td>
+                <td class="c">fille / garçon</td>
+                <td>Retard intellectuel, traits morphologiques, malformations cardiaques possibles.</td>
+              </tr>
+              <tr>
+                <td><strong>Turner</strong></td>
+                <td class="c">45,X</td>
+                <td class="c">fille</td>
+                <td>Petite taille, cou large, stérilité, absence de caractères sexuels secondaires.</td>
+              </tr>
+              <tr>
+                <td><strong>Klinefelter</strong></td>
+                <td class="c">47,XXY</td>
+                <td class="c">garçon</td>
+                <td>Stérilité, gynécomastie, pilosité réduite, taille souvent grande.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box box--def">
+          <span class="box-title">Origine de la trisomie 21</span>
+          <p>
+            Dans la majorité des cas, la non-disjonction a lieu chez la mère, en <strong>méiose I</strong> ou
+            <strong>méiose II</strong> : un ovule reçoit deux chromosomes 21. Après fécondation par un
+            spermatozoïde normal, le zygote possède <strong>trois chromosomes 21</strong>. Le risque augmente
+            avec l'âge maternel, sans être une fatalité.
+          </p>
+        </div>
+
+        <h3>Anomalies structurales</h3>
+        <div class="table-wrap">
+          <table class="hand">
+            <thead>
+              <tr><th>Type</th><th>Mécanisme</th><th>Exemple / conséquence</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Délétion</strong></td><td>Perte d'un fragment de chromosome.</td><td>Cri du chat : délétion 5p−, cri aigu, retard intellectuel.</td></tr>
+              <tr><td><strong>Duplication</strong></td><td>Répétition d'un segment.</td><td>Gain de matériel génétique, phenotype variable.</td></tr>
+              <tr><td><strong>Inversion</strong></td><td>Rotation à 180° d'un segment.</td><td>Souvent sans effet si aucun gène n'est cassé ; problèmes de fertilité possibles.</td></tr>
+              <tr><td><strong>Translocation</strong></td><td>Échange entre chromosomes non homologues.</td><td>Translocation équilibrée : porteur sain, mais risque de gamètes déséquilibrés.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box box--warn">
+          <span class="box-title">Anomalie chromosomique ≠ maladie génique</span>
+          <p>
+            La drépanocytose, l'hémophilie ou la mucoviscidose sont des <strong>mutations de gènes</strong> :
+            le caryotype est normal. À l'inverse, la trisomie 21 se voit au caryotype. Au BAC, on te demande
+            souvent de choisir le bon outil : caryotype pour une anomalie chromosomique, électrophorèse pour un allèle.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= 8. ÉLECTROPHORÈSE ================= -->
+      <section class="sheet sheet--blue reveal" id="electrophorese">
+        <h2><span class="tag">Outil n°3</span>L'électrophorèse</h2>
+        <p class="lead">
+          L'électrophorèse sépare des fragments d'ADN (ou des protéines) dans un gel sous l'effet d'un champ
+          électrique. Elle permet de <strong>voir les allèles</strong> d'un gène et de préciser un génotype.
+        </p>
+
+        <div class="mini-grid">
+          <div class="mini"><b>1. Charge</b><span>L'ADN est chargé négativement : il migre vers l'électrode positive (anode).</span></div>
+          <div class="mini"><b>2. Taille</b><span>Les petits fragments traversent mieux le gel : ils vont <strong>plus vite et plus loin</strong>.</span></div>
+          <div class="mini"><b>3. Lecture</b><span>Une bande = un allèle. Deux bandes = hétérozygote. Une seule bande = homozygote.</span></div>
+        </div>
+
+        <h3>Les étapes</h3>
+        <ol class="hand">
+          <li><strong>Extraction</strong> de l'ADN (sang, salive, cellules).</li>
+          <li><strong>Fragmentation</strong> par des enzymes de restriction (ou amplification par PCR).</li>
+          <li><strong>Dépôt</strong> des échantillons dans les puits du gel d'agarose.</li>
+          <li><strong>Migration</strong> sous tension : les fragments se séparent selon leur taille.</li>
+          <li><strong>Révélation</strong> par coloration ou fluorescence, puis lecture des bandes.</li>
+        </ol>
+
+        <h3>Laboratoire : lis le gel 🧪</h3>
+        <p>
+          Famille testée pour la drépanocytose. L'allèle <strong>A</strong> (normal) donne une bande haute,
+          l'allèle <strong>S</strong> (malade) une bande basse. Clique sur un échantillon pour l'interpréter.
+        </p>
+
+        <div class="gel-lab" id="gelLab">
+          <div class="gel-wrap">
+            <div class="gel" id="gel" aria-label="Gel d'électrophorèse"></div>
+            <div class="gel-scale">
+              <span>+ dépôt</span>
+              <span>grands fragments</span>
+              <span>petits fragments</span>
+            </div>
+          </div>
+          <div class="gel-side">
+            <div class="gel-samples" id="gelSamples"></div>
+            <div class="gel-info" id="gelInfo" aria-live="polite">
+              <span class="pedigree-info__hint">👆 Clique sur un échantillon.</span>
+            </div>
+            <div class="gel-legend">
+              <span><i class="dot dot--a"></i> A = allèle normal</span>
+              <span><i class="dot dot--s"></i> S = allèle drépanocytaire</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="box box--remember">
+          <span class="box-title">Application classique</span>
+          <p>
+            La drépanocytose est une maladie <strong>autosomique récessive</strong>. Les porteurs A/S sont sains
+            (et résistants au paludisme), les malades sont S/S. L'électrophorèse distingue les trois génotypes :
+            <strong>A/A</strong> (une bande haute), <strong>A/S</strong> (deux bandes), <strong>S/S</strong> (une bande basse).
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= 9. DIAGNOSTIC PRÉNATAL ================= -->
+      <section class="sheet sheet--green reveal" id="diagnostic">
+        <h2><span class="tag">Applications</span>Diagnostic prénatal &amp; conseil génétique</h2>
+        <p class="lead">
+          Le diagnostic prénatal cherche à détecter, <strong>pendant la grossesse</strong>, une anomalie
+          chromosomique ou génique chez l'embryon ou le fœtus. Il transforme un risque en information utile
+          pour les parents.
+        </p>
+
+        <div class="table-wrap">
+          <table class="hand">
+            <thead>
+              <tr><th>Technique</th><th>Période</th><th>Prélèvement / analyse</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Échographie</strong></td>
+                <td>tout au long de la grossesse</td>
+                <td>Image non invasive : morphologie, croissance, clarté nucale.</td>
+              </tr>
+              <tr>
+                <td><strong>Choriocentèse</strong></td>
+                <td>vers la 9ᵉ–12ᵉ semaine</td>
+                <td>Villosités choriales : caryotype ou analyse d'ADN.</td>
+              </tr>
+              <tr>
+                <td><strong>Amniocentèse</strong></td>
+                <td>vers la 15ᵉ semaine</td>
+                <td>Liquide amniotique : cellules fœtales pour le caryotype.</td>
+              </tr>
+              <tr>
+                <td><strong>Cordocentèse</strong></td>
+                <td>vers la 17ᵉ–20ᵉ semaine</td>
+                <td>Sang du cordon : caryotype, ADN, examens biochimiques.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box box--warn">
+          <span class="box-title">Prélèvements invasifs</span>
+          <p>
+            Choriocentèse, amniocentèse et cordocentèse comportent un <strong>risque de fausse couche</strong>
+            (faible mais réel). On ne les propose pas à tout le monde : ils sont réservés aux situations où
+            le risque est suffisamment élevé.
+          </p>
+        </div>
+
+        <h3>Quand proposer un conseil génétique ?</h3>
+        <div class="mini-grid">
+          <div class="mini"><b>Antécédents</b><span>Maladie génétique déjà présente dans la famille.</span></div>
+          <div class="mini"><b>Âge maternel</b><span>≥ 38 ans : risque d'anomalie chromosomique plus élevé.</span></div>
+          <div class="mini"><b>Consanguinité</b><span>Risque accru de maladies récessives rares.</span></div>
+          <div class="mini"><b>Grossesses difficiles</b><span>Fausses couches répétées, enfant précédent atteint.</span></div>
+        </div>
+
+        <div class="box box--def">
+          <span class="box-title">Rôle du conseil génétique</span>
+          <p>
+            Reconstituer l'arbre généalogique, identifier le mode de transmission, calculer le risque pour
+            la descendance, informer les parents sur les examens possibles — puis les accompagner dans leur
+            décision, dans le respect de la loi et de leur liberté.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= 10. BILAN ================= -->
+      <section class="sheet sheet--red reveal" id="bilan">
+        <h2><span class="tag">Bilan</span>Tout sur une page</h2>
+
+        <div class="mini-grid">
+          <div class="mini"><b>Autosomique récessive</b><span>A/a × A/a → 1/4 atteint a/a. Ex. albinisme, drépanocytose.</span></div>
+          <div class="mini"><b>Autosomique dominante</b><span>A/a × a/a → 1/2 atteint. Ex. neurofibromatose.</span></div>
+          <div class="mini"><b>X récessive</b><span>X<sup>A</sup>X<sup>a</sup> × X<sup>A</sup>Y → 1/4 garçon atteint. Ex. hémophilie.</span></div>
+          <div class="mini"><b>X dominante</b><span>Père atteint → toutes les filles atteintes, aucun garçon. Ex. rachitisme.</span></div>
+        </div>
+
+        <div class="box box--remember">
+          <span class="box-title">Les formules à connaître</span>
+          <p>
+            <span class="formula">46,XX · 46,XY</span>
+            <span class="formula">Trisomie 21 : 47,+21</span>
+            <span class="formula">Turner : 45,X</span>
+            <span class="formula">Klinefelter : 47,XXY</span>
+          </p>
+        </div>
+
+        <h3>✅ Vérification du cadre de référence — 2BAC SM A (2025)</h3>
+        <ul class="framework-check">
+          <li><span>Notion d'arbre généalogique et de caryotype</span><b>§2 · 6</b></li>
+          <li><span>Maladies héréditaires non liées aux chromosomes sexuels</span><b>§4</b></li>
+          <li><span>Maladies héréditaires liées aux chromosomes sexuels (hémophilie, daltonisme…)</span><b>§5</b></li>
+          <li><span>Anomalies chromosomiques et leurs conséquences</span><b>§7</b></li>
+          <li><span>Interprétation chromosomique des maladies héréditaires</span><b>§3–5</b></li>
+          <li><span>Techniques du diagnostic prénatal et exploitation des résultats</span><b>§8–9</b></li>
+        </ul>
+
+        <p style="font-family:var(--font-ui);color:var(--ink-soft);font-size:.92rem">
+          💡 Moyen mnémotechnique : <strong>« Sains → atteint = récessif ; père → filles = X dominant ;
+          mère → fils = X récessif. »</strong>
+        </p>
+
+        <div class="box box--tip print-hide">
+          <span class="box-title">Pour aller plus loin</span>
+          <p>
+            Le cadre de référence SVT 2BAC SM comprend aussi la méiose et les lois statistiques de l'hérédité.
+            Les chapitres 01 et 02 du site couvrent ces deux parties : révise-les avant de passer aux exercices
+            de génétique humaine.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= QCM ================= -->
+      <section class="sheet sheet--green reveal" id="quiz">
+        <h2><span class="tag">Teste-toi</span>QCM — Génétique humaine</h2>
+        <p class="lead">8 questions, une seule bonne réponse. Ton meilleur score est enregistré côté serveur.</p>
+        <div id="quiz-app" data-lesson="genetique-humaine"></div>
+      </section>
+
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/genetique.js') }}"></script>
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+{% endblock %}

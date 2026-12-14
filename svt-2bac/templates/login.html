@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Connexion — SVT 2BAC{% endblock %}
+
+{% block content %}
+<div class="wrap">
+
+  <header class="lesson-hero">
+    <div class="crumb"><a href="{{ url_for('home') }}">Accueil</a></div>
+    <h1>Connexion</h1>
+    <p class="lede">Connecte-toi pour sauvegarder tes scores de QCM.</p>
+  </header>
+
+  <section class="sheet sheet--orange">
+    <div class="box box--remember">
+      <span class="box-title">Pourquoi me connecter ?</span>
+      <p>
+        Tes résultats de QCM seront sauvegardés côté serveur
+        et pourront être retrouvés à tout connexion.
+      </p>
+    </div>
+  </section>
+
+  <section class="sheet sheet--blue">
+    <form method="POST" style="max-width:400px;margin:auto;">
+      <div class="mini-grid" style="gap:16px;">
+        <div class="mini"><b>Username</b></div>
+        <input name="username" type="text" required
+               style="width:100%;padding:12px;border:2px solid var(--ink);border-radius:10px 4px 12px 6px;background:#fff;font-family:var(--font-hand);">
+        <div class="mini"><b>Mot de passe</b></div>
+        <input name="password" type="password" required
+               style="width:100%;padding:12px;border:2px solid var(--ink);border-radius:10px 4px 12px 6px;background:#fff;font-family:var(--font-hand);">
+      </div>
+      <div style="text-align:center;margin-top:24px;">
+        <button type="submit"
+                style="font-family:var(--font-ui);font-size:1.02rem;padding:9px 20px;border:2px solid var(--ink);border-radius:12px 4px 14px 6px;background:var(--paper);color:var(--ink);cursor:pointer;">
+          Se connecter
+        </button>
+      </div>
+    </form>
+  </section>
+
+  {% if next_url %}
+  <div style="margin:30px 0 0;font-size:0.9rem;color:var(--ink-soft);">
+    <a href="{{ next_url }}" style="color:var(--blue);">Continuer sans te connecter (progression non sauvegardée)</a>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

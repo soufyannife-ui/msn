@@ -1,0 +1,584 @@
+{% extends "base.html" %}
+{% block title %}Méiose & brassage génétique — SVT 2BAC{% endblock %}
+
+{% block content %}
+<div class="wrap">
+
+  <header class="lesson-hero">
+    <div class="crumb"><a href="{{ url_for('home') }}">Accueil</a> › Chapitre {{ lesson.num }}</div>
+    <span class="kicker">Chapitre {{ lesson.num }} · Génétique</span>
+    <h1>{{ lesson.title }}</h1>
+    <p class="lede">{{ lesson.description }}</p>
+    <div class="meta">
+      <span class="chip chip--red">🧬 Méiose &amp; brassages</span>
+      <span class="chip">⏱ ≈ 35 min de lecture</span>
+      <span class="chip">📝 QCM de 8 questions</span>
+      <a class="video-link" href="{{ lesson.video }}" target="_blank" rel="noopener">▶ Voir la vidéo source</a>
+      <button class="btn btn--ghost" onclick="window.print()" style="padding:4px 12px;font-size:.85rem">🖨 Imprimer</button>
+    </div>
+  </header>
+
+  <div class="lesson-layout">
+
+    <aside class="toc" aria-label="Sommaire du cours">
+      <h2>Sommaire</h2>
+      <ol>
+        {% for anchor, title in lesson.sections %}
+          <li><a href="#{{ anchor }}">{{ title }}</a></li>
+        {% endfor %}
+      </ol>
+    </aside>
+
+    <div class="content">
+
+      <!-- ================= 1. CYCLES ================= -->
+      <section class="sheet sheet--blue reveal" id="cycles">
+        <h2><span class="tag">Départ</span>Reproduction sexuée &amp; cycles</h2>
+        <p class="lead">
+          La reproduction sexuée repose sur deux événements complémentaires : la <strong>méiose</strong>,
+          qui fabrique des gamètes haploïdes, et la <strong>fécondation</strong>, qui les réunit.
+          Résultat : le nombre de chromosomes reste stable de génération en génération.
+        </p>
+
+        <div class="mini-grid">
+          <div class="mini"><b>Cellule diploïde (2n)</b><span>Deux exemplaires de chaque chromosome : les <em>homologues</em>. Toutes les cellules somatiques humaines sont diploïdes (2n = 46).</span></div>
+          <div class="mini"><b>Cellule haploïde (n)</b><span>Un seul exemplaire de chaque chromosome. Chez l'Homme, n = 23 : c'est le cas des gamètes.</span></div>
+          <div class="mini"><b>Gamète</b><span>Cellule reproductrice haploïde : spermatozoïde, ovule, grain de pollen…</span></div>
+          <div class="mini"><b>Zygote</b><span>Cellule-œuf diploïde issue de la fécondation : la première cellule du nouvel individu.</span></div>
+        </div>
+
+        <figure class="figure reveal">
+          <svg viewBox="0 0 700 250" role="img" aria-label="Cycle de développement : un zygote diploïde donne un adulte par mitoses, l'adulte produit des gamètes haploïdes par méiose, la fécondation reforme un zygote.">
+            <g class="draw" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="80" cy="82" rx="52" ry="40" stroke="#1d4ed8"/>
+              <text x="80" y="76" text-anchor="middle" font-family="Caveat, cursive" font-size="24" fill="#1b1b1b" stroke="none">zygote</text>
+              <text x="80" y="100" text-anchor="middle" font-family="Caveat, cursive" font-size="22" fill="#e11d2e" stroke="none">2n</text>
+
+              <path d="M140 82h70" stroke="#1b1b1b" stroke-dasharray="7 8"/>
+              <path d="M200 74l11 8-11 8" stroke="#1b1b1b"/>
+
+              <rect x="218" y="42" width="138" height="80" rx="16" stroke="#1b1b1b"/>
+              <text x="287" y="78" text-anchor="middle" font-family="Caveat, cursive" font-size="24" fill="#1b1b1b" stroke="none">individu</text>
+              <text x="287" y="102" text-anchor="middle" font-family="Caveat, cursive" font-size="22" fill="#e11d2e" stroke="none">2n · mitoses</text>
+
+              <path d="M364 82h62" stroke="#1b1b1b" stroke-dasharray="7 8"/>
+              <path d="M418 74l11 8-11 8" stroke="#1b1b1b"/>
+              <text x="396" y="62" text-anchor="middle" font-family="Caveat, cursive" font-size="19" fill="#1d4ed8" stroke="none">méiose</text>
+
+              <circle cx="502" cy="82" r="38" stroke="#15803d"/>
+              <text x="502" y="76" text-anchor="middle" font-family="Caveat, cursive" font-size="22" fill="#1b1b1b" stroke="none">gamètes</text>
+              <text x="502" y="98" text-anchor="middle" font-family="Caveat, cursive" font-size="22" fill="#15803d" stroke="none">n</text>
+
+              <path d="M538 82h28" stroke="#1b1b1b" stroke-dasharray="7 8"/>
+              <path d="M558 74l11 8-11 8" stroke="#1b1b1b"/>
+
+              <rect x="580" y="40" width="108" height="82" rx="14" stroke="#ea580c"/>
+              <text x="634" y="74" text-anchor="middle" font-family="Caveat, cursive" font-size="20" fill="#1b1b1b" stroke="none">fécondation</text>
+              <text x="634" y="100" text-anchor="middle" font-family="Caveat, cursive" font-size="20" fill="#ea580c" stroke="none">n + n → 2n</text>
+
+              <path d="M634 122v28c0 18-14 32-36 32H118c-24 0-38-16-38-34v-8"
+                    stroke="#ea580c" stroke-dasharray="8 8"/>
+              <path d="M92 158l-12-14-12 14" stroke="#ea580c"/>
+              <text x="370" y="212" text-anchor="middle" font-family="Caveat, cursive" font-size="20" fill="#ea580c" stroke="none">le cycle recommence</text>
+            </g>
+          </svg>
+          <figcaption>Le cycle de développement humain : la diploïdie domine, l'haploïdie est limitée aux gamètes.</figcaption>
+        </figure>
+
+        <div class="box box--def">
+          <span class="box-title">Pourquoi la méiose est indispensable</span>
+          <p>Sans méiose, la fécondation doublerait le nombre de chromosomes à chaque génération.
+             La méiose <strong>divise le nombre par deux</strong> : 2n → n. La fécondation le rétablit : n + n → 2n.</p>
+        </div>
+      </section>
+
+      <!-- ================= 2. DÉFINITION ================= -->
+      <section class="sheet sheet--red reveal" id="definition">
+        <h2><span class="tag">Définition</span>La méiose en bref</h2>
+        <p class="lead">
+          La méiose est une <strong>suite de deux divisions cellulaires</strong> précédée d'une
+          <strong>seule réplication de l'ADN</strong>. Elle transforme une cellule diploïde en
+          <strong>quatre cellules haploïdes génétiquement différentes</strong>.
+        </p>
+
+        <div class="formula">2n &nbsp;⟶&nbsp; 4 × n</div>
+
+        <div class="mini-grid">
+          <div class="mini">
+            <b>Division 1 — réductionnelle</b>
+            <span>Elle sépare les <strong>chromosomes homologues</strong>. Le nombre de chromosomes passe de 2n à n (chaque chromosome a encore 2 chromatides).</span>
+          </div>
+          <div class="mini">
+            <b>Division 2 — équationnelle</b>
+            <span>Elle sépare les <strong>chromatides sœurs</strong>. Le nombre de chromosomes reste n, mais chaque chromosome n'a plus qu'une chromatide.</span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="hand">
+            <thead>
+              <tr><th></th><th>Mitose</th><th>Méiose</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Nombre de divisions</strong></td>
+                <td class="c">1</td>
+                <td class="c">2 successives</td>
+              </tr>
+              <tr>
+                <td><strong>Cellules obtenues</strong></td>
+                <td class="c">2 cellules 2n</td>
+                <td class="c">4 cellules n</td>
+              </tr>
+              <tr>
+                <td><strong>Identité génétique</strong></td>
+                <td class="c">cellules identiques à la mère</td>
+                <td class="c">cellules différentes entre elles</td>
+              </tr>
+              <tr>
+                <td><strong>Rôle</strong></td>
+                <td class="c">croissance, renouvellement</td>
+                <td class="c">gamétogenèse, diversité</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box box--remember">
+          <span class="box-title">À retenir</span>
+          <p>
+            1 réplication → 2 divisions → 4 cellules haploïdes.<br>
+            La méiose est le <strong>moteur de la diversité génétique</strong> grâce à deux brassages :
+            <span class="hl">interchromosomique</span> et <span class="hl hl--blue">intrachromosomique</span>.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= 3. ÉTAPES ================= -->
+      <section class="sheet sheet--blue reveal" id="etapes">
+        <h2><span class="tag">Étape par étape</span>Le déroulement de la méiose</h2>
+        <p class="lead">
+          Clique sur une étape (ou lance la lecture) pour voir le schéma se dessiner et lire l'essentiel.
+        </p>
+
+        <div class="meiosis" id="meiosis">
+          <div class="meiosis-tabs" id="meiosisTabs" role="tablist" aria-label="Étapes de la méiose"></div>
+
+          <div class="meiosis-stage" role="tabpanel" id="meiosisPanel" aria-live="polite">
+            <div class="viz" id="meiosisViz"></div>
+            <div class="stage-text">
+              <span class="stage-num" id="stageNum"></span>
+              <h4 id="stageTitle"></h4>
+              <p id="stageDesc"></p>
+              <div class="hint" id="stageHint"></div>
+            </div>
+          </div>
+
+          <div class="meiosis-progress" id="meiosisProgress" aria-hidden="true"></div>
+
+          <div class="meiosis-controls">
+            <button class="btn btn--ghost" id="meiosisPrev" type="button" style="padding:6px 14px;font-size:.9rem">← Précédent</button>
+            <button class="btn btn--red" id="meiosisPlay" type="button" style="padding:6px 16px;font-size:.9rem">▶ Lire l'animation</button>
+            <button class="btn btn--ghost" id="meiosisNext" type="button" style="padding:6px 14px;font-size:.9rem">Suivant →</button>
+          </div>
+        </div>
+
+        <div class="box box--tip">
+          <span class="box-title">Astuce schéma</span>
+          <p>Au BAC, on attend un schéma clair avec : les <strong>chromosomes homologues</strong> (même taille, même forme),
+             les <strong>chromatides</strong>, le <strong>centromère</strong> et les <strong>pôles</strong>. Deux couleurs différentes
+             suffisent à distinguer les homologues d'origine maternelle et paternelle.</p>
+        </div>
+      </section>
+
+      <!-- ================= 4. INTERCHROMOSOMIQUE ================= -->
+      <section class="sheet sheet--green reveal" id="inter">
+        <h2><span class="tag">Brassage 1</span>Le brassage interchromosomique</h2>
+        <p class="lead">
+          « Inter » = entre chromosomes. En <strong>anaphase I</strong>, chaque paire de chromosomes homologues
+          se sépare <strong>indépendamment des autres paires</strong> : les chromosomes maternels et paternels
+          se répartissent au hasard dans les gamètes.
+        </p>
+
+        <div class="box box--def">
+          <span class="box-title">Résultat</span>
+          <p>Pour un organisme à <strong>n paires</strong> de chromosomes, le nombre de combinaisons chromosomiques
+             possibles est :</p>
+          <p style="text-align:center"><span class="formula">2ⁿ</span></p>
+        </div>
+
+        <figure class="figure reveal">
+          <svg viewBox="0 0 680 280" role="img" aria-label="Deux paires de chromosomes se répartissent de façon indépendante, donnant quatre types de gamètes.">
+            <g class="draw" fill="none" stroke-width="3" stroke-linecap="round">
+              <!-- cellule mère -->
+              <ellipse cx="96" cy="140" rx="70" ry="72" stroke="#1d4ed8"/>
+              <path d="M74 104v44M92 104v44" stroke="#e11d2e" stroke-width="5"/>
+              <path d="M74 132h18" stroke="#1b1b1b" stroke-width="2"/>
+              <path d="M112 104v44M130 104v44" stroke="#1b1b1b" stroke-width="5"/>
+              <path d="M74 160v34M92 160v34" stroke="#15803d" stroke-width="5"/>
+              <path d="M112 160v34M130 160v34" stroke="#ea580c" stroke-width="5"/>
+              <text x="96" y="240" text-anchor="middle" font-family="Caveat, cursive" font-size="23" fill="#1b1b1b">cellule 2n</text>
+
+              <path d="M180 140h46" stroke-dasharray="6 7"/>
+              <path d="M216 132l11 8-11 8"/>
+
+              <!-- 4 gamètes -->
+              <ellipse cx="300" cy="58" rx="42" ry="40" stroke="#1d4ed8"/>
+              <path d="M292 44v28" stroke="#e11d2e" stroke-width="5"/>
+              <path d="M292 44v28" stroke="#15803d" stroke-width="5" transform="translate(16,0)"/>
+              <text x="300" y="16" text-anchor="middle" font-family="Caveat, cursive" font-size="19" fill="#15803d">1</text>
+
+              <ellipse cx="430" cy="58" rx="42" ry="40" stroke="#1d4ed8"/>
+              <path d="M422 44v28" stroke="#e11d2e" stroke-width="5"/>
+              <path d="M438 44v28" stroke="#ea580c" stroke-width="5"/>
+              <text x="430" y="16" text-anchor="middle" font-family="Caveat, cursive" font-size="19" fill="#ea580c">2</text>
+
+              <ellipse cx="300" cy="196" rx="42" ry="40" stroke="#1d4ed8"/>
+              <path d="M292 182v28" stroke="#1b1b1b" stroke-width="5"/>
+              <path d="M308 182v28" stroke="#15803d" stroke-width="5"/>
+              <text x="300" y="258" text-anchor="middle" font-family="Caveat, cursive" font-size="19" fill="#1b1b1b">3</text>
+
+              <ellipse cx="430" cy="196" rx="42" ry="40" stroke="#1d4ed8"/>
+              <path d="M422 182v28" stroke="#1b1b1b" stroke-width="5"/>
+              <path d="M438 182v28" stroke="#ea580c" stroke-width="5"/>
+              <text x="430" y="258" text-anchor="middle" font-family="Caveat, cursive" font-size="19" fill="#ea580c">4</text>
+
+              <text x="562" y="132" text-anchor="middle" font-family="Caveat, cursive" font-size="52" fill="#e11d2e" stroke="none">2²</text>
+              <text x="562" y="164" text-anchor="middle" font-family="Caveat, cursive" font-size="21" fill="#1b1b1b" stroke="none">combinaisons</text>
+              <text x="562" y="188" text-anchor="middle" font-family="Caveat, cursive" font-size="19" fill="#1b1b1b" stroke="none">pour n = 2</text>
+            </g>
+          </svg>
+          <figcaption>Avec 2 paires, 4 gamètes différents sont possibles (2²). Chaque gamète reçoit un chromosome par paire.</figcaption>
+        </figure>
+
+        <div class="mini-grid">
+          <div class="mini">
+            <b>Chez l'Homme</b>
+            <span><strong>2²³ ≈ 8,4 millions</strong> de combinaisons chromosomiques possibles par gamète.</span>
+          </div>
+          <div class="mini">
+            <b>Pourquoi c'est aléatoire</b>
+            <span>Chaque bivalent s'oriente indépendamment sur la plaque équatoriale en métaphase I.</span>
+          </div>
+          <div class="mini">
+            <b>Conséquence</b>
+            <span>Deux frères et sœurs ne reçoivent jamais le même lot de chromosomes (sauf jumeaux monozygotes).</span>
+          </div>
+        </div>
+
+        <div class="box box--warn">
+          <span class="box-title">Ne pas confondre</span>
+          <p>Le brassage interchromosomique a lieu en <strong>anaphase I</strong> et concerne des chromosomes
+             <strong>différents</strong>. Il ne crée pas de nouveaux chromosomes : il <em>réassortit</em> les chromosomes existants.</p>
+        </div>
+      </section>
+
+      <!-- ================= 5. INTRACHROMOSOMIQUE ================= -->
+      <section class="sheet sheet--orange reveal" id="intra">
+        <h2><span class="tag">Brassage 2</span>Le brassage intrachromosomique</h2>
+        <p class="lead">
+          « Intra » = à l'intérieur d'un chromosome. En <strong>prophase I</strong>, les chromosomes homologues
+          s'apparient en <strong>tétrades</strong> et des <strong>crossing-over</strong> échangent des segments
+          entre chromatides homologues. Résultat : de nouvelles combinaisons d'allèles sur un même chromosome.
+        </p>
+
+        <div class="cross-flow">
+          <div class="parent-card">
+            <span class="ph blue">chromosome 1</span>
+            <span class="gt">A · B</span>
+            <span class="lbl">allèles liés</span>
+          </div>
+          <span class="cross-x">✂</span>
+          <div class="parent-card">
+            <span class="ph orange">chromosome 2</span>
+            <span class="gt">a · b</span>
+            <span class="lbl">homologue</span>
+          </div>
+          <span class="flow-arrow">⟶</span>
+          <div class="parent-card f1">
+            <span class="ph violet">gamètes recombinés</span>
+            <span class="gt">A·b &nbsp; a·B</span>
+            <span class="lbl">nouvelles combinaisons</span>
+          </div>
+        </div>
+
+        <h3>Que se passe-t-il exactement ?</h3>
+        <ol class="hand">
+          <li>En prophase I, les homologues se rapprochent et forment une <strong>tétrade</strong> (4 chromatides).</li>
+          <li>Des points de contact, les <strong>chiasmas</strong>, apparaissent entre chromatides <em>non sœurs</em>.</li>
+          <li>Il y a <strong>échange réciproque de segments</strong> : c'est le crossing-over.</li>
+          <li>Les chromatides recombinées portent de <strong>nouvelles combinaisons d'allèles</strong>.</li>
+        </ol>
+
+        <figure class="figure reveal">
+          <svg viewBox="0 0 680 300" role="img" aria-label="Crossing-over entre deux chromosomes homologues : les chromatides échangent des segments et donnent quatre chromatides différentes.">
+            <text x="120" y="34" text-anchor="middle" font-family="Caveat, cursive" font-size="22" fill="#1b1b1b">tétrade · prophase I</text>
+
+            <g filter="url(#wobble)" fill="none" stroke-linecap="round">
+              <path d="M74 60v116" stroke="#1d4ed8" stroke-width="7"/>
+              <path d="M100 60v116" stroke="#1d4ed8" stroke-width="7"/>
+              <path d="M130 60v116" stroke="#e11d2e" stroke-width="7"/>
+              <path d="M156 60v116" stroke="#e11d2e" stroke-width="7"/>
+              <path d="M104 106l24 22M104 128l24-22" stroke="#ea580c" stroke-width="3"/>
+            </g>
+
+            <text x="72" y="200" text-anchor="middle" font-family="Caveat, cursive" font-size="17" fill="#1b1b1b">A·B</text>
+            <text x="100" y="200" text-anchor="middle" font-family="Caveat, cursive" font-size="17" fill="#1b1b1b">A·B</text>
+            <text x="130" y="200" text-anchor="middle" font-family="Caveat, cursive" font-size="17" fill="#1b1b1b">a·b</text>
+            <text x="156" y="200" text-anchor="middle" font-family="Caveat, cursive" font-size="17" fill="#1b1b1b">a·b</text>
+
+            <text x="115" y="238" text-anchor="middle" font-family="Caveat, cursive" font-size="18" fill="#1b1b1b">deux chromosomes homologues</text>
+
+            <path d="M218 118h40" stroke="#1b1b1b" stroke-width="3" stroke-dasharray="6 7" fill="none"/>
+            <path d="M250 110l11 8-11 8" stroke="#1b1b1b" stroke-width="3" fill="none"/>
+
+            <text x="395" y="34" text-anchor="middle" font-family="Caveat, cursive" font-size="22" fill="#1b1b1b">4 chromatides · fin prophase I</text>
+
+            <g filter="url(#wobble)" fill="none" stroke-linecap="round">
+              <path d="M350 60v116" stroke="#1d4ed8" stroke-width="7"/>
+              <path d="M380 60v116" stroke="#1d4ed8" stroke-width="7"/>
+              <path d="M410 60v116" stroke="#e11d2e" stroke-width="7"/>
+              <path d="M440 60v116" stroke="#e11d2e" stroke-width="7"/>
+              <path d="M380 90v40" stroke="#e11d2e" stroke-width="7"/>
+              <path d="M410 90v40" stroke="#1d4ed8" stroke-width="7"/>
+            </g>
+
+            <text x="347" y="200" text-anchor="middle" font-family="Caveat, cursive" font-size="17" fill="#1b1b1b">A·B</text>
+            <text x="377" y="200" text-anchor="middle" font-family="Caveat, cursive" font-size="17" fill="#1b1b1b">A·b</text>
+            <text x="407" y="200" text-anchor="middle" font-family="Caveat, cursive" font-size="17" fill="#1b1b1b">a·B</text>
+            <text x="437" y="200" text-anchor="middle" font-family="Caveat, cursive" font-size="17" fill="#1b1b1b">a·b</text>
+
+            <text x="395" y="238" text-anchor="middle" font-family="Caveat, cursive" font-size="20" fill="#7c3aed">2 recombinées + 2 parentales</text>
+          </svg>
+          <figcaption>Le crossing-over crée de nouvelles associations d'allèles : c'est le brassage intrachromosomique.</figcaption>
+        </figure>
+
+        <div class="box box--def">
+          <span class="box-title">Conséquence génétique</span>
+          <p>
+            Sans crossing-over, un gamète reçoit les allèles <strong>tels qu'ils sont liés</strong> sur le chromosome
+            (A·B ou a·b). Avec crossing-over, il peut recevoir des combinaisons <strong>recombinées</strong> (A·b ou a·B).
+            Plus deux gènes sont <strong>éloignés</strong> sur le chromosome, plus la probabilité de crossing-over entre eux est grande.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="hand">
+            <thead>
+              <tr><th></th><th>Brassage interchromosomique</th><th>Brassage intrachromosomique</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Quand ?</strong></td>
+                <td>Anaphase I</td>
+                <td>Prophase I</td>
+              </tr>
+              <tr>
+                <td><strong>Mécanisme</strong></td>
+                <td>Répartition aléatoire des homologues</td>
+                <td>Crossing-over entre chromatides homologues</td>
+              </tr>
+              <tr>
+                <td><strong>Conséquence</strong></td>
+                <td>Réassortiment des chromosomes</td>
+                <td>Nouvelles combinaisons d'allèles sur un chromosome</td>
+              </tr>
+              <tr>
+                <td><strong>Nombre</strong></td>
+                <td>2ⁿ combinaisons</td>
+                <td>fréquence liée à la distance entre gènes</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= 6. FÉCONDATION ================= -->
+      <section class="sheet sheet--red reveal" id="fecondation">
+        <h2><span class="tag">Brassage 3</span>Fécondation &amp; diversité</h2>
+        <p class="lead">
+          Les gamètes produits sont déjà très variés. La fécondation ajoute une troisième couche de hasard :
+          la <strong>rencontre aléatoire</strong> d'un gamète mâle et d'un gamète femelle.
+        </p>
+
+        <div class="mini-grid">
+          <div class="mini"><b>2²³ ≈ 8,4 × 10⁶</b><span>gamètes différents possibles chez l'Homme (brassage interchromosomique seul).</span></div>
+          <div class="mini"><b>(2²³)² ≈ 7 × 10¹³</b><span>zygotes génétiquement différents possibles pour un couple.</span></div>
+          <div class="mini"><b>+ crossing-over</b><span>augmente encore la diversité, surtout pour les gènes liés.</span></div>
+        </div>
+
+        <div class="box box--remember">
+          <span class="box-title">Bilan des trois brassages</span>
+          <p>
+            1. <strong>Interchromosomique</strong> — anaphase I — réassortiment des chromosomes.<br>
+            2. <strong>Intrachromosomique</strong> — prophase I — crossing-over.<br>
+            3. <strong>Fécondation</strong> — rencontre aléatoire des gamètes.<br>
+            ➜ La reproduction sexuée est une formidable machine à produire de la diversité génétique.
+          </p>
+        </div>
+
+        <div class="box box--tip">
+          <span class="box-title">Pour le BAC</span>
+          <p>Quand on te demande « expliquez pourquoi les enfants d'une même famille sont différents »,
+             cite les <strong>trois</strong> brassages, pas seulement la fécondation.</p>
+        </div>
+      </section>
+
+      <!-- ================= 7. GAMÉTOGENÈSE ================= -->
+      <section class="sheet sheet--green reveal" id="gametogenese">
+        <h2><span class="tag">Application</span>La gamétogenèse</h2>
+        <p class="lead">
+          La méiose est au cœur de la fabrication des gamètes. Chez l'Homme, elle donne
+          <strong>4 spermatozoïdes</strong> chez l'homme, mais <strong>1 seul ovule</strong> (et 3 globules polaires) chez la femme.
+        </p>
+
+        <h3>Spermatogenèse</h3>
+        <div class="lane">
+          <div class="lane-step"><b>Spermatogonie</b><span>2n</span></div>
+          <i class="lane-arrow">→</i>
+          <div class="lane-step"><b>Spermatocyte I</b><span>2n · méiose I</span></div>
+          <i class="lane-arrow">→</i>
+          <div class="lane-step"><b>2 spermatocytes II</b><span>n · méiose II</span></div>
+          <i class="lane-arrow">→</i>
+          <div class="lane-step"><b>4 spermatides</b><span>n</span></div>
+          <i class="lane-arrow">→</i>
+          <div class="lane-step"><b>4 spermatozoïdes</b><span>n · différenciation</span></div>
+        </div>
+        <p style="font-family:var(--font-ui);font-size:.9rem;color:var(--ink-soft)">
+          Continue toute la vie à partir de la puberté, à raison de millions de spermatozoïdes par jour.
+        </p>
+
+        <h3>Ovogenèse</h3>
+        <div class="lane lane--ovule">
+          <div class="lane-step"><b>Ovogonie</b><span>2n</span></div>
+          <i class="lane-arrow">→</i>
+          <div class="lane-step"><b>Ovocyte I</b><span>2n · bloqué en prophase I</span></div>
+          <i class="lane-arrow">→</i>
+          <div class="lane-step"><b>Ovocyte II + 1<sup>er</sup> globule polaire</b><span>n · bloqué en métaphase II</span></div>
+          <i class="lane-arrow">→</i>
+          <div class="lane-step"><b>Ovule + 2 globules polaires</b><span>n · après fécondation</span></div>
+        </div>
+
+        <div class="box box--warn">
+          <span class="box-title">Spécificité de l'ovogenèse</span>
+          <p>
+            Les divisions sont <strong>asymétriques</strong> : presque tout le cytoplasme va à une seule cellule,
+            l'ovule. Les trois autres cellules, les <strong>globules polaires</strong>, dégénèrent.
+            <br>➜ 1 méiose d'ovogenèse = <strong>1 ovule + 3 globules polaires</strong> (dont un avant la fécondation).
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="hand">
+            <thead>
+              <tr><th></th><th>Spermatogenèse</th><th>Ovogenèse</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cellules finales</strong></td>
+                <td class="c">4 spermatozoïdes</td>
+                <td class="c">1 ovule + 3 globules polaires</td>
+              </tr>
+              <tr>
+                <td><strong>Durée</strong></td>
+                <td class="c">continue, de la puberté à la fin de vie</td>
+                <td class="c">cyclique, de la puberté à la ménopause</td>
+              </tr>
+              <tr>
+                <td><strong>Blocages</strong></td>
+                <td class="c">aucun</td>
+                <td class="c">prophase I (avant la naissance) puis métaphase II</td>
+              </tr>
+              <tr>
+                <td><strong>Nombre de gamètes / méiose</strong></td>
+                <td class="c">4</td>
+                <td class="c">1</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= 8. ANOMALIES ================= -->
+      <section class="sheet sheet--orange reveal" id="anomalies">
+        <h2><span class="tag">Pathologie</span>Les anomalies de la méiose</h2>
+        <p class="lead">
+          Parfois, les chromosomes ne se séparent pas correctement : c'est une <strong>non-disjonction</strong>.
+          Les gamètes obtenus ont un chromosome en trop ou en moins, ce qui provoque des anomalies du caryotype.
+        </p>
+
+        <h3>Mécanisme</h3>
+        <ol class="hand">
+          <li>En anaphase I ou II, deux homologues (ou deux chromatides sœurs) restent ensemble.</li>
+          <li>Un gamète reçoit <strong>n + 1</strong> chromosomes, l'autre <strong>n − 1</strong>.</li>
+          <li>Après fécondation avec un gamète normal (n), le zygote est <strong>2n + 1</strong> (trisomie) ou <strong>2n − 1</strong> (monosomie).</li>
+        </ol>
+
+        <div class="mini-grid">
+          <div class="mini">
+            <b>Trisomie 21</b>
+            <span>Trois exemplaires du chromosome 21. Le risque augmente avec l'âge maternel.</span>
+          </div>
+          <div class="mini">
+            <b>Syndrome de Turner</b>
+            <span>45, X0 : une seule chromosome X (monosomie sexuelle).</span>
+          </div>
+          <div class="mini">
+            <b>Syndrome de Klinefelter</b>
+            <span>47, XXY : un chromosome X surnuméraire chez un garçon.</span>
+          </div>
+        </div>
+
+        <div class="box box--def">
+          <span class="box-title">Diagnostic</span>
+          <p>Le <strong>caryotype</strong> (photographie classée des chromosomes) permet de repérer une anomalie
+             de nombre ou de structure. On compte les chromosomes et on vérifie les paires.</p>
+        </div>
+
+        <div class="box box--tip">
+          <span class="box-title">Lien avec le programme</span>
+          <p>Une non-disjonction en <strong>méiose I</strong> concerne les homologues ; en <strong>méiose II</strong>,
+             elle concerne les chromatides sœurs. Dans les deux cas, le résultat est un gamète déséquilibré.</p>
+        </div>
+      </section>
+
+      <!-- ================= 9. BILAN ================= -->
+      <section class="sheet sheet--blue reveal" id="bilan">
+        <h2><span class="tag">Bilan</span>Tout sur une page</h2>
+
+        <div class="mini-grid">
+          <div class="mini"><b>Méiose</b><span>1 réplication, 2 divisions → 4 cellules haploïdes différentes.</span></div>
+          <div class="mini"><b>Brassage inter</b><span>Anaphase I · 2ⁿ combinaisons (2²³ chez l'Homme).</span></div>
+          <div class="mini"><b>Brassage intra</b><span>Prophase I · crossing-over · recombinaisons.</span></div>
+          <div class="mini"><b>Fécondation</b><span>Rencontre aléatoire des gamètes · retour à 2n.</span></div>
+        </div>
+
+        <div class="box box--remember">
+          <span class="box-title">Les chiffres à connaître</span>
+          <p>
+            2n = 46 chez l'Homme · n = 23 · 2²³ ≈ 8,4 × 10⁶ gamètes possibles ·
+            4 cellules filles par méiose · 1 ovule + 3 globules polaires.
+          </p>
+        </div>
+
+        <p style="font-family:var(--font-ui);color:var(--ink-soft);font-size:.92rem">
+          💡 Moyen mnémotechnique : <strong>« Inter = anaphase I, Intra = prophase I. »</strong>
+        </p>
+      </section>
+
+      <!-- ================= QCM ================= -->
+      <section class="sheet sheet--green reveal" id="quiz">
+        <h2><span class="tag">Teste-toi</span>QCM — Méiose &amp; brassages</h2>
+        <p class="lead">8 questions, une seule bonne réponse. Ton meilleur score est enregistré côté serveur.</p>
+        <div id="quiz-app" data-lesson="meiose"></div>
+      </section>
+
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/meiosis.js') }}"></script>
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+{% endblock %}
